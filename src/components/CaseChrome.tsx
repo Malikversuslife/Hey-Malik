@@ -1,6 +1,7 @@
 import { Icon } from './Icon'
 import type { ReactNode } from 'react'
-import { CaseBackButton } from './CaseBackButton'
+import { SocialLinks } from './SocialLinks'
+import { contact } from '../data/contact'
 
 export type Crumb = {
   label: ReactNode
@@ -11,18 +12,9 @@ export type Crumb = {
 
 export function CaseChrome({ onBack, onAsk, crumbs }: { onBack: () => void; onAsk: () => void; crumbs: Crumb[] }) {
   return <header className="case-chrome">
-    <CaseBackButton onFallback={onBack} label="Back" />
-    <nav className="case-breadcrumb" aria-label="Breadcrumb">
-      <ol>
-        {crumbs.map((crumb, index) => (
-          <li key={index} className={crumb.mark ? 'case-breadcrumb-mark' : undefined}>
-            {crumb.onClick && !crumb.current
-              ? <button type="button" className="case-breadcrumb-link" onClick={crumb.onClick}>{crumb.label}</button>
-              : <span className="case-breadcrumb-current" aria-current={crumb.current ? 'page' : undefined}>{crumb.label}</span>}
-          </li>
-        ))}
-      </ol>
-    </nav>
-    <button className="case-chrome-ask" type="button" onClick={onAsk}><Icon name="chat" /> ASK MALIK</button>
+    <button className="case-chrome-title" type="button" onClick={onBack}>Projects</button>
+    <span className="case-chrome-context">{crumbs.filter(crumb => crumb.current).map(crumb => crumb.label)}</span>
+    <SocialLinks />
+    <a className="case-chrome-contact" href={`mailto:${contact.email}`}><Icon name="mail" />Schedule a call</a>
   </header>
 }

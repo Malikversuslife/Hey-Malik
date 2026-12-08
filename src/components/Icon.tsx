@@ -1,10 +1,14 @@
 import type { ReactNode } from 'react'
 
-export type IconName = 'arrowUpRight' | 'arrowRight' | 'arrowLeft' | 'play' | 'mail' | 'file' | 'chat' | 'close' | 'send' | 'product' | 'brand' | 'lab' | 'sandbox' | 'user' | 'linkedin' | 'instagram' | 'behance' | 'x' | 'substack' | 'dribbble'
+export type IconName = 'arrowUpRight' | 'arrowRight' | 'arrowLeft' | 'sidebar' | 'download' | 'settings' | 'home' | 'play' | 'mail' | 'file' | 'chat' | 'close' | 'send' | 'product' | 'brand' | 'lab' | 'sandbox' | 'user' | 'linkedin' | 'instagram' | 'behance' | 'x' | 'substack' | 'dribbble'
 const shapes: Record<IconName, ReactNode> = {
   arrowUpRight: <path d="M6 18 18 6M6 6h12v12" />,
   arrowRight: <path d="M4 12h16m-6-6 6 6-6 6" />,
   arrowLeft: <path d="M20 12H4m6-6-6 6 6 6" />,
+  sidebar: <><rect x="3" y="4" width="18" height="16" rx="3" /><path d="M9 4v16" /></>,
+  download: <><path d="M12 3v12m-5-5 5 5 5-5" /><path d="M5 20h14" /></>,
+  settings: <><circle cx="12" cy="12" r="3" /><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 .6 1.7 1.7 0 0 0-.4 1.1V21H9.6v-.09A1.7 1.7 0 0 0 8.5 19.4a1.7 1.7 0 0 0-1.88.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-.6-1 1.7 1.7 0 0 0-1.1-.4H3V9.6h.09A1.7 1.7 0 0 0 4.6 8.5a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-.6 1.7 1.7 0 0 0 .4-1.1V3h4v.09A1.7 1.7 0 0 0 15.5 4.6a1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06A1.7 1.7 0 0 0 19.4 9c.18.38.48.7.86.9.25.14.54.2.83.2H21v4h-.09a1.7 1.7 0 0 0-1.51.9Z" /></>,
+  home: <><path d="m3 11 9-8 9 8" /><path d="M5 10v10h14V10M9 20v-6h6v6" /></>,
   play: <path d="m9 6 9 6-9 6z" />,
   mail: <><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 7 8 6 8-6" /></>,
   file: <><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9zM14 3v6h6M8 13h8M8 17h5" /></>,

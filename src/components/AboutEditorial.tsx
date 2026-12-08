@@ -7,8 +7,6 @@ type ExperienceRecord = [period: string, role: string, organization: string, loc
 const sections = [
   ['Overview', 'about-overview'],
   ['Background', 'about-background'],
-  ['Principles', 'about-principles'],
-  ['How I Work', 'about-working-system'],
   ['Experience', 'about-experience'],
   ['Leadership & Impact', 'about-leadership'],
   ['Beyond Work', 'about-offline'],
@@ -155,6 +153,20 @@ export function AboutEditorial({ experienceRecords }: { experienceRecords: Exper
   }, [])
 
   return <div className="about-editorial" id="about">
+    <section className="yrmn-about-hero" aria-labelledby="yrmn-about-title">
+      <div className="yrmn-about-heading">
+        <h2 id="yrmn-about-title">About</h2>
+        <button type="button" aria-label="Current about section: About me">About me <span aria-hidden="true">⌄</span></button>
+      </div>
+      <div className="yrmn-about-portrait">
+        <BeyondWorkPolaroids />
+      </div>
+      <div className="yrmn-about-intro">
+        <p>I'm Temitayo Lawal Malik, a Product and Brand Designer who turns complex systems into clear, useful, and memorable experiences.</p>
+        <p>My practice moves between product strategy, interaction design, visual identity, and working prototypes. I care about how a product behaves, how a brand expresses itself, and how both hold together as one coherent experience.</p>
+        <div><span>Lagos, Nigeria</span><span>Available globally and remotely</span></div>
+      </div>
+    </section>
     <div className="about-editorial-main">
     <nav className="about-contents" aria-label="About page contents">
       {sections.map(([label, id]) => <a key={id} href={`#${id}`} className={activeSection === id ? 'is-active' : undefined} aria-current={activeSection === id ? 'location' : undefined}>{label}</a>)}
@@ -181,34 +193,14 @@ export function AboutEditorial({ experienceRecords }: { experienceRecords: Exper
         </div>
       </section>
 
-      <section className="about-section" id="about-principles">
-        <h3>Principles</h3>
-        <div className="about-card-grid">
-          {principles.map(([title, detail]) => <article className="about-card" key={title}><h4>{title}</h4><p>{detail}</p></article>)}
-        </div>
-      </section>
-
-      <section className="about-section" id="about-working-system">
-        <h3>How I Work Now</h3>
-        <p>Different tools, different jobs. The design decisions are still mine. I use AI across the process to explore, test, prototype, and iterate, rather than as a substitute for thinking.</p>
-        <div className="about-process-list" aria-label="Design process">
-          {process.map(([stage, detail], index) => <div key={stage}><span>{String(index + 1).padStart(2, '0')}</span><strong>{stage}</strong><p>{detail}</p></div>)}
-        </div>
-        <div className="about-tool-grid">
-          {tools.map(([name, category, detail]) => <article className="about-tool" key={name}><span>{category}</span><h4>{name}</h4><p>{detail}</p></article>)}
-        </div>
-      </section>
-
       <section className="about-section" id="about-experience">
         <h3>Experience</h3>
         <p>Selected roles across product design, design leadership, consulting, and brand identity. The independent brand practice has continued alongside the product work.</p>
-        <div className="about-career">
-          {experienceRecords.map(([period, role, organization, location, responsibilities]) => <article key={`${period}-${organization}`}>
-            <span className="about-career-dot" aria-hidden="true" />
-            <h4>{organization}</h4>
-            <p className="about-career-meta">{role} <span>·</span> {period}{location ? <> <span>·</span> {location}</> : null}</p>
-            <ul>{responsibilities.map(item => <li key={item}>{item}</li>)}</ul>
-          </article>)}
+        <div className="about-career yrmn-experience-list">
+          {experienceRecords.map(([period, role, organization, location, responsibilities], index) => <details key={`${period}-${organization}`} open={index === 0}>
+            <summary><span><strong>{organization}</strong><small>{role}</small></span><time>{period}</time><b aria-hidden="true">+</b></summary>
+            <div><p className="about-career-meta">{location || 'Remote'}</p><ul>{responsibilities.map(item => <li key={item}>{item}</li>)}</ul></div>
+          </details>)}
         </div>
       </section>
 

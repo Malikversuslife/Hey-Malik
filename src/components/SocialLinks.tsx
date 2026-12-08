@@ -3,7 +3,9 @@ import { Icon, type IconName } from './Icon'
 
 const profiles: { label: string; icon: IconName; url?: string }[] = [
   { label: 'LinkedIn', icon: 'linkedin', url: contact.linkedin },
-  { label: 'X', icon: 'x', url: contact.x }
+  { label: 'X', icon: 'x', url: contact.x },
+  { label: 'Behance', icon: 'behance', url: contact.behance },
+  { label: 'Instagram', icon: 'instagram', url: contact.instagram }
 ]
 export function SocialLinks() {
   return <div className="social-links" aria-label="Social profiles">{profiles.map(profile => profile.url

@@ -15,6 +15,8 @@ export function pad(value: string | number): string {
 
 export function ProductCase({ id, className = '', children, style }: { id?: string; className?: string; children: ReactNode; style?: CSSProperties }) {
   const rootRef = useRef<HTMLElement>(null)
+  const [caseSections, setCaseSections] = useState<{ id: string; label: string }[]>([])
+  const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
@@ -37,8 +39,29 @@ export function ProductCase({ id, className = '', children, style }: { id?: stri
     return () => io.disconnect()
   }, [])
 
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const sections = Array.from(root.querySelectorAll<HTMLElement>('.pc-section[id]')).map((section) => ({
+      id: section.id,
+      label: section.querySelector<HTMLElement>('.pc-section-label')?.innerText.trim() || section.id.replace(/^.*?-/, '').replace(/-/g, ' ')
+    }))
+    setCaseSections(sections)
+    if (sections[0]) setActiveSection(sections[0].id)
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)
+      if (visible[0]) setActiveSection((visible[0].target as HTMLElement).id)
+    }, { rootMargin: '-18% 0px -68% 0px', threshold: 0 })
+    sections.forEach(({ id }) => { const section = document.getElementById(id); if (section) observer.observe(section) })
+    return () => observer.disconnect()
+  }, [])
+
   return (
     <article ref={rootRef} id={id} className={`product-case ${className}`.trim()} style={style}>
+      {caseSections.length > 0 && <details className="pc-page-nav">
+        <summary><span>{caseSections.find(section => section.id === activeSection)?.label ?? 'On this page'}</span><small>On this page</small></summary>
+        <nav aria-label="Case study sections">{caseSections.map(section => <a key={section.id} href={`#${section.id}`} className={activeSection === section.id ? 'is-active' : undefined}>{section.label}</a>)}</nav>
+      </details>}
       {children}
     </article>
   )
@@ -56,12 +79,28 @@ function MetaRow({ label, value }: { label: string; value: ReactNode }) {
 }
 
 export function ProductCaseHero({ meta, media }: { meta: ProductCaseMeta; media: ProductCaseMediaData }) {
+  const share = async () => {
+    if (navigator.share) {
+      await navigator.share({ title: meta.title, text: meta.descriptor, url: window.location.href })
+      return
+    }
+    await navigator.clipboard?.writeText(window.location.href)
+  }
   return (
     <header className="pc-hero">
       <div className="pc-hero-top">
-        <span className="pc-eyebrow">{meta.discipline}</span>
+        <a className="pc-eyebrow" href="/#projects"><Icon name="arrowLeft" />Projects</a>
+        <div className="pc-hero-actions">
+          {meta.prototypeUrl && (
+            <a href={meta.prototypeUrl} target="_blank" rel="noreferrer">
+              Live site
+              <Icon name="arrowUpRight" />
+            </a>
+          )}
+          <button type="button" onClick={() => void share()}>Share<Icon name="arrowUpRight" /></button>
+        </div>
       </div>
-      <div className="pc-hero-opening"><h1 className="pc-hero-title">{meta.title}</h1><p className="pc-hero-descriptor">{meta.descriptor}</p></div>
+      <div className="pc-hero-opening"><span className="pc-project-icon" aria-hidden="true">M/</span><div><h1 className="pc-hero-title">{meta.title}</h1><p className="pc-hero-descriptor">{meta.descriptor}</p></div></div>
       <dl className="pc-meta">
         <MetaRow label="ROLE" value={meta.role} />
         <MetaRow label="SCOPE" value={meta.scope} />

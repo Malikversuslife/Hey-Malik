@@ -25,11 +25,13 @@ import { markInAppNavigation } from './components/CaseBackButton'
 import { NewCaseShell } from './components/NewCaseShell'
 import { ProjectStackMedia } from './components/ProjectStackMedia'
 import { ToolCarousel } from './components/ToolCarousel'
+import { ProjectDirectoryRail, SectionDirectoryRail } from './components/ContextualRail'
 import { siClaude } from 'simple-icons'
 import './styles.css'
 
 type ResponseMode = 'focus' | 'recompose' | 'connect' | 'divide' | 'sequence'
-type HomeMode = 'product' | 'branding' | 'lab' | 'sandbox' | 'about'
+type HomeMode = 'home' | 'product' | 'branding' | 'lab' | 'sandbox' | 'about' | 'toolkit'
+type ProjectMode = Exclude<HomeMode, 'home' | 'about' | 'toolkit'>
 type Page = 'home' | 'about' | 'work' | 'workCaseStudy' | 'brandingCaseStudy' | 'lab' | 'labExperiment'
 type PortfolioResponse = { terms: string[]; mode: ResponseMode; targets: string[]; route?: Page; routeTarget?: string; classification: { intent: string; evidence: string; representation: string } }
 
@@ -450,6 +452,8 @@ function PortfolioEntry({ phase }: { phase: Exclude<EntryPhase, 'done'> }) {
 function App() {
   const [route, setRoute] = useState(routeFromPath)
   const [theme, setTheme] = useState<PortfolioTheme>(initialTheme)
+  const [clickMuted, setClickMuted] = useState(() => localStorage.getItem('m:click-muted') === 'true')
+  const clickAudioContext = useRef<AudioContext | null>(null)
   const page = route.page
   const [entryPhase, setEntryPhase] = useState<EntryPhase>(() => {
     if (route.page !== 'home' || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return 'done'
@@ -531,6 +535,36 @@ function App() {
     document.documentElement.dataset.theme = theme
   }, [theme])
   useEffect(() => {
+    const playClick = () => {
+      if (clickMuted) return
+      try {
+        const AudioCtx = window.AudioContext || (window as typeof window & { webkitAudioContext: typeof AudioContext }).webkitAudioContext
+        const context = clickAudioContext.current ?? new AudioCtx()
+        clickAudioContext.current = context
+        if (context.state === 'suspended') void context.resume()
+        const now = context.currentTime
+        const oscillator = context.createOscillator()
+        const gain = context.createGain()
+        oscillator.type = 'sine'
+        oscillator.frequency.setValueAtTime(920, now)
+        oscillator.frequency.exponentialRampToValueAtTime(540, now + .035)
+        gain.gain.setValueAtTime(.0001, now)
+        gain.gain.exponentialRampToValueAtTime(.055, now + .003)
+        gain.gain.exponentialRampToValueAtTime(.0001, now + .045)
+        oscillator.connect(gain).connect(context.destination)
+        oscillator.start(now)
+        oscillator.stop(now + .05)
+      } catch { /* audio is a progressive enhancement */ }
+    }
+    document.addEventListener('click', playClick, true)
+    return () => document.removeEventListener('click', playClick, true)
+  }, [clickMuted])
+  const toggleClickSound = () => setClickMuted(previous => {
+    const next = !previous
+    localStorage.setItem('m:click-muted', String(next))
+    return next
+  })
+  useEffect(() => {
     const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
     const followSystemTheme = (event: MediaQueryListEvent) => {
       try { if (localStorage.getItem('m:portfolio-theme-choice')) return } catch { /* storage unavailable */ }
@@ -605,10 +639,10 @@ function App() {
   const caseBack = (view: HomeMode) => () => navigate('home', undefined, undefined, view)
   return <main className={`${page !== 'home' ? `page-${page}` : ''}${page === 'home' && entryPhase !== 'done' ? ` portfolio-entry-${entryPhase}-main` : ''}`}>
     {page === 'home' && entryPhase !== 'done' && <PortfolioEntry phase={entryPhase} />}
-    {page === 'home' && <HomeShell key={new URLSearchParams(window.location.search).get('view') ?? 'product'} theme={theme} onToggleTheme={toggleTheme} onProjectOpen={slug => navigate('workCaseStudy', undefined, slug)} onBrandProjectOpen={slug => navigate('brandingCaseStudy', undefined, slug)} />}{false && <><section className="hero" id="hero"><div className="hero-title" aria-label="I design intelligent products for human decisions"><span>I DESIGN</span><span className="intelligent" onPointerMove={handleIntelligentMove}>INTELLIGENT</span><span>PRODUCTS</span><span>FOR HUMAN <em>decisions.</em></span></div><div className="role-response"><div>PRODUCT DESIGNER</div><span>AI / UX / SYSTEMS</span><p>I work where product thinking, interaction and implementation meet.</p></div><div className="hero-meta"><span>PRODUCT DESIGNER<br />AI / UX / SYSTEMS</span><span>LAGOS, NG<br />GLOBAL / REMOTE</span></div><button className="ask-entry" onClick={() => openAsk()}><b>●</b> ASK ME SOMETHING</button><p className="annotation">because someone still has to make one.</p></section><SelectedWork onProjectOpen={slug => navigate('workCaseStudy', undefined, slug)} onAllWork={() => navigate('work')} /><HomeSections submit={submit} /></>}
-    {page === 'workCaseStudy' && <NewCaseShell key={`product-${route.slug}`} kind="product" crumbs={[{ label: breadcrumbMark, onClick: caseBack('product'), mark: true }, { label: 'PRODUCT DESIGN', onClick: caseBack('product') }, { label: workProjects.find(project => project.slug === route.slug)?.name ?? 'CASE STUDY', current: true }]} onBack={caseBack('product')} onAsk={() => openAsk()}><WorkPreparation project={workProjects.find(project => project.slug === route.slug)} onBack={caseBack('product')} onNext={slug => navigate('workCaseStudy', undefined, slug)} /></NewCaseShell>}
-    {page === 'brandingCaseStudy' && <NewCaseShell key={`brand-${route.slug}`} kind="brand" crumbs={[{ label: breadcrumbMark, onClick: caseBack('branding'), mark: true }, { label: 'BRANDING', onClick: caseBack('branding') }, { label: brandingIndex.find(project => project.slug === route.slug)?.title ?? 'CASE STUDY', current: true }]} onBack={caseBack('branding')} onAsk={() => openAsk()}><BrandCase project={brandingIndex.some(project => project.slug === route.slug) ? brandProjects.find(project => project.slug === route.slug) : undefined} onNext={slug => navigate('brandingCaseStudy', undefined, slug)} /></NewCaseShell>}
-    {page === 'labExperiment' && <NewCaseShell key={`lab-${route.slug}`} kind="lab" crumbs={[{ label: breadcrumbMark, onClick: caseBack('lab'), mark: true }, { label: 'LAB', onClick: caseBack('lab') }, { label: labExperiments.find(experiment => experiment.slug === route.slug)?.title ?? 'EXPERIMENT', current: true }]} onBack={caseBack('lab')} onAsk={() => openAsk()}><LabExperimentPage experiment={labExperiments.find(experiment => experiment.slug === route.slug)} onBack={caseBack('lab')} /></NewCaseShell>}
+    {page === 'home' && <HomeShell key={new URLSearchParams(window.location.search).get('view') ?? 'product'} theme={theme} onToggleTheme={toggleTheme} clickMuted={clickMuted} onToggleClickSound={toggleClickSound} onProjectOpen={slug => navigate('workCaseStudy', undefined, slug)} onBrandProjectOpen={slug => navigate('brandingCaseStudy', undefined, slug)} />}{false && <><section className="hero" id="hero"><div className="hero-title" aria-label="I design intelligent products for human decisions"><span>I DESIGN</span><span className="intelligent" onPointerMove={handleIntelligentMove}>INTELLIGENT</span><span>PRODUCTS</span><span>FOR HUMAN <em>decisions.</em></span></div><div className="role-response"><div>PRODUCT DESIGNER</div><span>AI / UX / SYSTEMS</span><p>I work where product thinking, interaction and implementation meet.</p></div><div className="hero-meta"><span>PRODUCT DESIGNER<br />AI / UX / SYSTEMS</span><span>LAGOS, NG<br />GLOBAL / REMOTE</span></div><button className="ask-entry" onClick={() => openAsk()}><b>●</b> ASK ME SOMETHING</button><p className="annotation">because someone still has to make one.</p></section><SelectedWork onProjectOpen={slug => navigate('workCaseStudy', undefined, slug)} onAllWork={() => navigate('work')} /><HomeSections submit={submit} /></>}
+    {page === 'workCaseStudy' && <NewCaseShell key={`product-${route.slug}`} kind="product" currentSlug={route.slug} onProjectOpen={slug => navigate('workCaseStudy', undefined, slug)} crumbs={[{ label: breadcrumbMark, onClick: caseBack('product'), mark: true }, { label: 'PRODUCT DESIGN', onClick: caseBack('product') }, { label: workProjects.find(project => project.slug === route.slug)?.name ?? 'CASE STUDY', current: true }]} onBack={caseBack('product')} onAsk={() => openAsk()}><WorkPreparation project={workProjects.find(project => project.slug === route.slug)} onBack={caseBack('product')} onNext={slug => navigate('workCaseStudy', undefined, slug)} /></NewCaseShell>}
+    {page === 'brandingCaseStudy' && <NewCaseShell key={`brand-${route.slug}`} kind="brand" currentSlug={route.slug} onProjectOpen={slug => navigate('brandingCaseStudy', undefined, slug)} crumbs={[{ label: breadcrumbMark, onClick: caseBack('branding'), mark: true }, { label: 'BRANDING', onClick: caseBack('branding') }, { label: brandingIndex.find(project => project.slug === route.slug)?.title ?? 'CASE STUDY', current: true }]} onBack={caseBack('branding')} onAsk={() => openAsk()}><BrandCase project={brandingIndex.some(project => project.slug === route.slug) ? brandProjects.find(project => project.slug === route.slug) : undefined} onNext={slug => navigate('brandingCaseStudy', undefined, slug)} /></NewCaseShell>}
+    {page === 'labExperiment' && <NewCaseShell key={`lab-${route.slug}`} kind="lab" currentSlug={route.slug} onProjectOpen={slug => navigate('labExperiment', undefined, slug)} crumbs={[{ label: breadcrumbMark, onClick: caseBack('lab'), mark: true }, { label: 'LAB', onClick: caseBack('lab') }, { label: labExperiments.find(experiment => experiment.slug === route.slug)?.title ?? 'EXPERIMENT', current: true }]} onBack={caseBack('lab')} onAsk={() => openAsk()}><LabExperimentPage experiment={labExperiments.find(experiment => experiment.slug === route.slug)} onBack={caseBack('lab')} /></NewCaseShell>}
     {!askOpen && createPortal(<button className="askmalik-float" onClick={() => openAsk()} aria-haspopup="dialog" aria-label="Ask Malik"><Icon name="chat" /><span className="askmalik-float-label">Ask Malik</span></button>, document.body)}
     {askOpen && createPortal(<div className={`ask-vacuum-stage ${askClosing ? 'is-collapsing' : 'is-erupting'}`}><section className={`askpanel ${askClosing ? 'is-vacuuming' : 'is-materializing'}`} role="dialog" aria-modal="true" aria-label="Ask Malik" aria-hidden={askClosing || undefined}>
     <header className="askpanel-head">
@@ -639,93 +673,29 @@ function App() {
   </main>
 }
 
-function HomeShell({ theme, onToggleTheme, onProjectOpen, onBrandProjectOpen }: { theme: PortfolioTheme; onToggleTheme: () => void; onProjectOpen: (slug: string) => void; onBrandProjectOpen: (slug: string) => void }) {
+function HomeShell({ theme, onToggleTheme, clickMuted, onToggleClickSound, onProjectOpen, onBrandProjectOpen }: { theme: PortfolioTheme; onToggleTheme: () => void; clickMuted: boolean; onToggleClickSound: () => void; onProjectOpen: (slug: string) => void; onBrandProjectOpen: (slug: string) => void }) {
   const [mode, setMode] = useState<HomeMode>(() => {
+    const hash = window.location.hash.replace(/^#/, '')
+    if (hash === 'home') return 'home'
+    if (hash === 'projects') return 'product'
+    if (hash === 'about') return 'about'
+    if (hash === 'toolkit') return 'toolkit'
     const view = new URLSearchParams(window.location.search).get('view')
-    return view === 'branding' || view === 'lab' || view === 'sandbox' || view === 'about' ? view : 'product'
+    return view === 'product' || view === 'branding' || view === 'lab' || view === 'sandbox' || view === 'about' ? view : 'home'
   })
+  const [lastProjectMode, setLastProjectMode] = useState<ProjectMode>('product')
+  const [railCollapsed, setRailCollapsed] = useState(() => localStorage.getItem('m:rail-collapsed') === 'true')
+  const [settingsOpen, setSettingsOpen] = useState(false)
+  const [activeAboutSection, setActiveAboutSection] = useState('about-overview')
   const [activeLab, setActiveLab] = useState<LabExperiment | null>(null)
   const [activeSandbox, setActiveSandbox] = useState<SandboxExploration | null>(null)
   const [ropePullCount, setRopePullCount] = useState(0)
   const sandboxCloseRef = useRef<HTMLButtonElement>(null)
   const sandboxTriggerRef = useRef<HTMLButtonElement>(null)
-  const [transitionPhase, setTransitionPhase] = useState<'idle' | 'folding' | 'revealing'>('idle')
-  const [slashMuted, setSlashMuted] = useState(() => localStorage.getItem('m:slash-muted') === 'true')
   const canvasRef = useRef<HTMLDivElement>(null)
-  const transitionTimers = useRef<number[]>([])
   const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  const playSlash = () => {
-    if (slashMuted || calm()) return
-    try {
-      const AudioCtx = window.AudioContext || (window as typeof window & { webkitAudioContext: typeof AudioContext }).webkitAudioContext
-      const context = new AudioCtx()
-      const now = context.currentTime
-      const master = context.createGain()
-      master.gain.setValueAtTime(.0001, now)
-      master.gain.exponentialRampToValueAtTime(.2, now + .012)
-      master.gain.exponentialRampToValueAtTime(.0001, now + .62)
-      master.connect(context.destination)
-
-      // A fast, filtered air cut gives the slash its movement without turning it into a soft whoosh.
-      const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * .42), context.sampleRate)
-      const data = buffer.getChannelData(0)
-      for (let index = 0; index < data.length; index += 1) {
-        const progress = index / data.length
-        const envelope = Math.min(1, progress * 18) * Math.pow(1 - progress, 1.8)
-        data[index] = (Math.random() * 2 - 1) * envelope
-      }
-      const air = context.createBufferSource()
-      const airFilter = context.createBiquadFilter()
-      const airGain = context.createGain()
-      air.buffer = buffer
-      airFilter.type = 'bandpass'
-      airFilter.Q.value = 1.25
-      airFilter.frequency.setValueAtTime(620, now)
-      airFilter.frequency.exponentialRampToValueAtTime(3100, now + .11)
-      airFilter.frequency.exponentialRampToValueAtTime(1250, now + .34)
-      airGain.gain.setValueAtTime(.0001, now)
-      airGain.gain.exponentialRampToValueAtTime(.78, now + .035)
-      airGain.gain.exponentialRampToValueAtTime(.0001, now + .38)
-      air.connect(airFilter).connect(airGain).connect(master)
-
-      // Inharmonic partials create the short steel 'shing' of a blade rather than a tonal laser sweep.
-      const steelFrequencies = [2180, 3270, 4860]
-      const steelNodes = steelFrequencies.map((frequency, index) => {
-        const oscillator = context.createOscillator()
-        const gain = context.createGain()
-        oscillator.type = index === 0 ? 'triangle' : 'sine'
-        oscillator.frequency.setValueAtTime(frequency, now + .025)
-        oscillator.frequency.exponentialRampToValueAtTime(frequency * .93, now + .24)
-        gain.gain.setValueAtTime(.0001, now)
-        gain.gain.exponentialRampToValueAtTime(.16 / (index + 1), now + .032)
-        gain.gain.exponentialRampToValueAtTime(.0001, now + .25 + index * .045)
-        oscillator.connect(gain).connect(master)
-        oscillator.start(now + .02)
-        oscillator.stop(now + .36)
-        return oscillator
-      })
-
-      // A very short scrape at the leading edge suggests metal leaving the scabbard.
-      const scrape = context.createBufferSource()
-      const scrapeFilter = context.createBiquadFilter()
-      const scrapeGain = context.createGain()
-      scrape.buffer = buffer
-      scrapeFilter.type = 'highpass'
-      scrapeFilter.frequency.setValueAtTime(4200, now)
-      scrapeGain.gain.setValueAtTime(.24, now)
-      scrapeGain.gain.exponentialRampToValueAtTime(.0001, now + .075)
-      scrape.connect(scrapeFilter).connect(scrapeGain).connect(master)
-
-      air.start(now); air.stop(now + .42)
-      scrape.start(now); scrape.stop(now + .09)
-      void steelNodes
-      window.setTimeout(() => void context.close(), 800)
-    } catch { /* audio is an enhancement */ }
-  }
-  const startSlash = () => { playSlash(); setTransitionPhase('folding') }
-  const toggleSlashSound = () => setSlashMuted(previous => { const next = !previous; localStorage.setItem('m:slash-muted', String(next)); return next })
   const scrollModeDestination = (next: HomeMode) => {
-    if (next === 'about') {
+    if (next === 'home' || next === 'about' || next === 'toolkit') {
       scrollDestinationToTop()
       return
     }
@@ -745,43 +715,27 @@ function HomeShell({ theme, onToggleTheme, onProjectOpen, onBrandProjectOpen }: 
     window.requestAnimationFrame(() => window.requestAnimationFrame(placeAtProjects))
   }
   const changeMode = (next: HomeMode) => {
-    if (transitionPhase !== 'idle') return
     if (next === mode) {
       scrollModeDestination(next)
       return
     }
-    if (calm()) {
-      window.history.pushState(null, '', `/?view=${next}`)
+    window.history.pushState(null, '', `/#${next === 'product' || next === 'branding' || next === 'lab' || next === 'sandbox' ? 'projects' : next}`)
+    if (next !== 'home' && next !== 'about' && next !== 'toolkit') setLastProjectMode(next)
+    setMode(next)
+    scrollModeDestination(next)
+  }
+  const foldToProject = (open: () => void) => open()
+  const foldWithinPortfolio = (open: () => void) => open()
+  useEffect(() => {
+    const syncFromLocation = () => {
+      const hash = window.location.hash.replace(/^#/, '')
+      const next: HomeMode = hash === 'projects' ? lastProjectMode : hash === 'about' ? 'about' : hash === 'toolkit' ? 'toolkit' : 'home'
       setMode(next)
-      scrollModeDestination(next)
-      return
+      window.requestAnimationFrame(() => scrollModeDestination(next))
     }
-    startSlash()
-    transitionTimers.current.push(window.setTimeout(() => {
-      window.history.pushState(null, '', `/?view=${next}`)
-      setMode(next)
-      scrollModeDestination(next)
-      setTransitionPhase('revealing')
-    }, 800))
-    transitionTimers.current.push(window.setTimeout(() => setTransitionPhase('idle'), 1520))
-  }
-  const foldToProject = (open: () => void) => {
-    if (transitionPhase !== 'idle') return
-    if (calm()) { open(); return }
-    startSlash()
-    transitionTimers.current.push(window.setTimeout(open, 800))
-  }
-  const foldWithinPortfolio = (open: () => void) => {
-    if (transitionPhase !== 'idle') return
-    if (calm()) { open(); return }
-    startSlash()
-    transitionTimers.current.push(window.setTimeout(() => {
-      open()
-      setTransitionPhase('revealing')
-    }, 800))
-    transitionTimers.current.push(window.setTimeout(() => setTransitionPhase('idle'), 1520))
-  }
-  useEffect(() => () => transitionTimers.current.forEach(timer => window.clearTimeout(timer)), [])
+    window.addEventListener('popstate', syncFromLocation)
+    return () => window.removeEventListener('popstate', syncFromLocation)
+  }, [lastProjectMode])
   useEffect(() => {
     if (!activeLab) return
     const close = (event: KeyboardEvent) => { if (event.key === 'Escape') setActiveLab(null) }
@@ -824,90 +778,116 @@ function HomeShell({ theme, onToggleTheme, onProjectOpen, onBrandProjectOpen }: 
     if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
     event.preventDefault()
     const order = ['product', 'branding', 'lab', 'sandbox'] as const
-    const at = mode === 'about' ? 0 : order.indexOf(mode)
+    const at = mode === 'home' || mode === 'about' ? 0 : order.indexOf(mode)
     const next = event.key === 'ArrowRight' ? (at + 1) % order.length : (at - 1 + order.length) % order.length
     changeMode(order[next])
   }
   const productLine: Record<string, string> = { prima: 'AI · Fintech', nomi: 'AI · Education', hanya: 'Healthcare · AI', yousewire: 'Fintech', 'anansi-gallery': 'Immersive Web · Art', roomwise: 'Proptech · Mobile', 'finlancer-app': 'Fintech · Mobile' }
   const modeIntro: Record<HomeMode, { eyebrow: string; line: string; accent: string; note: string }> = {
+    home: { eyebrow: 'TEMITAYO LAWAL MALIK', line: 'Designing useful systems', accent: 'for complicated realities.', note: 'AI products, digital experiences and visual identities' },
     product: { eyebrow: 'PRODUCT DESIGN', line: 'Products for', accent: 'complicated realities.', note: 'systems, behaviour + useful intelligence' },
     branding: { eyebrow: 'BRAND DESIGN', line: 'Ideas made', accent: 'impossible to miss.', note: 'identity, packaging + visual worlds' },
     lab: { eyebrow: 'MALIK’S LAB', line: 'Small builds.', accent: 'Big questions.', note: 'experiments made to learn in public' },
     sandbox: { eyebrow: 'DESIGN EXPLORATIONS', line: 'Good ideas need', accent: 'room to play.', note: 'visual studies without a brief' },
     about: { eyebrow: 'ABOUT MALIK', line: 'Designing technology', accent: 'with more humanity.', note: 'product, brand + the space between' }
+    ,toolkit: { eyebrow: 'TOOLKIT', line: 'Methods, tools', accent: 'and working systems.', note: 'the practical layer behind the work' }
   }
   const intro = modeIntro[mode]
-  return <div className={`home-shell home-mode-${mode} page-transition-${transitionPhase}`} aria-busy={transitionPhase !== 'idle'}>
-    <div className="transition-seam" aria-hidden="true"><i /><span className="transition-mark">M/</span><span className="slash-trail" /><svg className="transition-sword" viewBox="0 0 520 130" focusable="false">
-      <defs>
-        <linearGradient id="katana-steel" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#65727b"/><stop offset=".23" stopColor="#f7faf9"/><stop offset=".52" stopColor="#aebdc3"/><stop offset=".78" stopColor="#e7eeef"/><stop offset="1" stopColor="#819096"/></linearGradient>
-        <linearGradient id="katana-brass" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#d5b578"/><stop offset=".5" stopColor="#69502d"/><stop offset="1" stopColor="#dfbf84"/></linearGradient>
-        <pattern id="katana-wrap" width="22" height="32" patternUnits="userSpaceOnUse"><path d="M-7 0 15 32M15 0 37 32M-7 32 15 0M15 32 37 0" fill="none" stroke="#c3b5a0" strokeWidth="5"/><path d="M-7 0 15 32M15 0 37 32" fill="none" stroke="#6c6258" strokeWidth="1"/></pattern>
-      </defs>
-      <path className="sword-blade" d="M15 71 Q24 57 55 52 Q165 36 281 45 Q329 48 371 55 L371 76 Q294 72 221 68 Q105 62 15 71Z"/>
-      <path className="sword-ridge" d="M30 66 Q163 46 278 52 Q326 55 369 61"/>
-      <path className="sword-hamon" d="M29 69 Q54 63 72 67 T112 65 T153 65 T194 65 T235 65 T276 68 T317 70 T370 73"/>
-      <path className="sword-tip" d="M15 71 Q24 57 55 52 L65 52 Q42 59 30 67Z"/>
-      <path className="sword-yokote" d="M63 53 Q68 60 67 68"/>
-      <path className="sword-habaki" d="M365 54 380 56 381 77 365 76Z"/>
-      <path className="sword-seppa" d="M380 53 385 53 386 79 381 79Z"/>
-      <ellipse className="sword-guard" cx="390" cy="66" rx="7" ry="34"/>
-      <ellipse className="sword-guard-inset" cx="390" cy="66" rx="3" ry="24"/>
-      <path className="sword-fuchi" d="M397 53 406 54 406 78 397 79Z"/>
-      <path className="sword-grip" d="M406 54 Q451 57 494 62 Q501 64 501 68 Q501 74 493 76 Q450 80 406 78Z"/>
-      <path className="sword-grip-wrap" d="M406 54 Q451 57 494 62 Q501 64 501 68 Q501 74 493 76 Q450 80 406 78Z"/>
-      <path className="sword-menuki" d="M442 66 Q449 61 455 66 Q450 70 442 66Z"/>
-      <path className="sword-kashira" d="M489 61 Q502 61 503 68 Q503 76 489 78 L486 77 Q495 69 489 61Z"/>
-    </svg></div>
-    <aside className="home-rail" aria-label="Malik profile and site navigation">
-      <div className="rail-brandline">
-        <div className="rail-mark" aria-hidden="true">M<span>/</span></div>
-        <p className="rail-status"><i aria-hidden="true" />Available to work</p>
-      </div>
-      <button className="theme-pull" type="button" onClick={() => { setRopePullCount(count => count + 1); onToggleTheme() }} aria-label={`Pull to switch to ${theme === 'light' ? 'dark' : 'light'} mode`} aria-pressed={theme === 'dark'} title={`Pull for ${theme === 'light' ? 'dark' : 'light'} mode`}>
-        <span className={`theme-pull-assembly${ropePullCount ? ' is-flailing' : ''}`} key={ropePullCount} aria-hidden="true"><span className="theme-pull-anchor" /><span className="theme-pull-cord" /><span className="theme-pull-grip">{theme === 'light' ? '☾' : '☀'}</span></span>
-      </button>
-      <div className="rail-portrait"><img src="/malik-portrait.jpg" alt="Portrait of Temitayo Lawal Malik" /></div>
-      <h1 className="rail-name">Temitayo Lawal Malik</h1>
-      <p className="rail-role">Product &amp; Brand Designer</p>
-      <div className="rail-intro">
-        <p>I design AI products, lead complex digital systems, and build visual identities from early strategy through prototypes and shipped experiences.</p>
-        <p>I helped raise funding and ticket sales through brand, marketing and product design for <span className="rail-company">PyCon Nigeria<span className="rail-company-logo rail-company-pycon"><img src="/partner-logos/pycon-nigeria.png" alt="" aria-hidden="true" /></span></span>.</p>
-        <p>I have mentored over 1,000 design interns at <span className="rail-company">HNG<span className="rail-company-logo rail-company-hng"><img src="/partner-logos/hng.png" alt="" aria-hidden="true" /></span></span>.</p>
+  const isProjects = mode === 'product' || mode === 'branding' || mode === 'lab' || mode === 'sandbox'
+  const toggleRail = () => setRailCollapsed(previous => {
+    const next = !previous
+    localStorage.setItem('m:rail-collapsed', String(next))
+    return next
+  })
+  const scrollAboutSection = (id: string) => {
+    const target = document.getElementById(id)
+    const canvas = canvasRef.current
+    if (!target || !canvas) return
+    setActiveAboutSection(id)
+    const top = canvas.scrollTop + target.getBoundingClientRect().top - canvas.getBoundingClientRect().top - 72
+    canvas.scrollTo({ top: Math.max(0, top), behavior: calm() ? 'auto' : 'smooth' })
+  }
+  const aboutSections = [
+    { id: 'about-overview', label: 'About me' },
+    { id: 'about-background', label: 'Background' },
+    { id: 'about-experience', label: 'Experience' },
+    { id: 'about-leadership', label: 'Leadership & impact' },
+    { id: 'about-offline', label: 'Beyond work' },
+    { id: 'about-together', label: 'Working together' }
+  ]
+  useEffect(() => {
+    const canvas = canvasRef.current
+    if (mode !== 'about' || !canvas) return
+    const update = () => {
+      const threshold = canvas.getBoundingClientRect().top + 150
+      let current = aboutSections[0].id
+      aboutSections.forEach(section => {
+        const element = document.getElementById(section.id)
+        if (element && element.getBoundingClientRect().top <= threshold) current = section.id
+      })
+      setActiveAboutSection(current)
+    }
+    update()
+    canvas.addEventListener('scroll', update, { passive: true })
+    return () => canvas.removeEventListener('scroll', update)
+  }, [mode])
+  const directoryProjects = workProjects.map(project => ({ slug: project.slug, title: displayProjectTitle(project.name), cover: project.cover }))
+  const projectTabs = <div className="mode-tabs" role="tablist" aria-label="Portfolio work">
+    <button role="tab" id="tab-product" aria-selected={mode === 'product'} aria-controls="panel-product" className={mode === 'product' ? 'is-active' : ''} onClick={() => changeMode('product')} onKeyDown={moveTab}>Product design</button>
+    <button role="tab" id="tab-branding" aria-selected={mode === 'branding'} aria-controls="panel-branding" className={mode === 'branding' ? 'is-active' : ''} onClick={() => changeMode('branding')} onKeyDown={moveTab}>Branding</button>
+    <button role="tab" id="tab-lab" aria-selected={mode === 'lab'} aria-controls="panel-lab" className={mode === 'lab' ? 'is-active' : ''} onClick={() => changeMode('lab')} onKeyDown={moveTab}>Lab</button>
+    <button role="tab" id="tab-sandbox" aria-selected={mode === 'sandbox'} aria-controls="panel-sandbox" className={mode === 'sandbox' ? 'is-active' : ''} onClick={() => changeMode('sandbox')} onKeyDown={moveTab}>Sandbox</button>
+  </div>
+  return <div className={`home-shell home-mode-${mode}${railCollapsed ? ' is-rail-collapsed' : ''}`}>
+    <aside className={`home-rail${railCollapsed ? ' is-collapsed' : ''}`} aria-label="Malik profile and site navigation">
+      <div className="rail-profile">
+        <div className="rail-portrait"><img src="/malik-portrait.jpg" alt="Portrait of Temitayo Lawal Malik" /></div>
+        <div><h1 className="rail-name">Temitayo Lawal Malik</h1><p className="rail-role">Product &amp; Brand Designer</p></div>
+        <button className="rail-collapse" type="button" onClick={toggleRail} aria-label={railCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!railCollapsed}><Icon name="sidebar" /></button>
       </div>
       <div className="rail-actions">
-        <button id="rail-about" type="button" className={`rail-link rail-about${mode === 'about' ? ' is-active' : ''}`} aria-pressed={mode === 'about'} onClick={() => changeMode('about')}><Icon name="user" />About</button>
-        <a className="rail-link" href={`mailto:${contact.email}`}><Icon name="mail" />Contact me</a>
+        <a href="/#home" className={`rail-link${mode === 'home' ? ' is-active' : ''}`} aria-current={mode === 'home' ? 'page' : undefined} onClick={event => { event.preventDefault(); changeMode('home') }}><Icon name="home" /><span>Home</span></a>
+        <a href="/#projects" className={`rail-link${isProjects ? ' is-active' : ''}`} aria-current={isProjects ? 'page' : undefined} onClick={event => { event.preventDefault(); changeMode(lastProjectMode) }}><Icon name="product" /><span>Projects</span></a>
+        <a id="rail-about" href="/#about" className={`rail-link rail-about${mode === 'about' ? ' is-active' : ''}`} aria-current={mode === 'about' ? 'page' : undefined} onClick={event => { event.preventDefault(); changeMode('about') }}><Icon name="user" /><span>About</span></a>
+        <a href="/#toolkit" className={`rail-link${mode === 'toolkit' ? ' is-active' : ''}`} aria-current={mode === 'toolkit' ? 'page' : undefined} onClick={event => { event.preventDefault(); changeMode('toolkit') }}><Icon name="lab" /><span>Toolkit</span></a>
       </div>
-      <ToolCarousel />
       <div className="rail-social">
-        <SocialLinks />
-        <a className="rail-social-resume" href={contact.resume} target="_blank" rel="noreferrer" aria-label="View Temitayo Lawal Malik résumé in a new tab"><Icon name="file" />View résumé</a>
+        <div className="rail-settings-wrap">
+          <button className="rail-settings" type="button" onClick={() => setSettingsOpen(open => !open)} aria-label="Settings" aria-expanded={settingsOpen}><Icon name="settings" /><span>Settings</span></button>
+          {settingsOpen && <div className="rail-settings-popover" role="dialog" aria-label="Appearance settings">
+            <span>Theme</span>
+            <div className="theme-mode-switch" role="group" aria-label="Theme">
+              <button type="button" aria-pressed={theme === 'light'} onClick={() => { if (theme !== 'light') onToggleTheme(); setRopePullCount(count => count + 1) }}><span aria-hidden="true">☀</span><small>Light</small></button>
+              <button type="button" aria-pressed={theme === 'dark'} onClick={() => { if (theme !== 'dark') onToggleTheme(); setRopePullCount(count => count + 1) }}><span aria-hidden="true">◐</span><small>Dark</small></button>
+            </div>
+            <div className="settings-sound-row"><span><b>Sound</b><small>Interface click feedback</small></span><button type="button" role="switch" aria-label="Interface click sound" aria-checked={!clickMuted} onClick={onToggleClickSound}><i /></button></div>
+            <p>Uses your system appearance until you choose a mode.</p>
+          </div>}
+        </div>
+        <a className="rail-social-resume" href={contact.resume} target="_blank" rel="noreferrer" aria-label="View Temitayo Lawal Malik résumé in a new tab"><Icon name="file" /><span><strong>Résumé</strong><small>PDF · View</small></span><Icon name="download" /></a>
       </div>
     </aside>
     <div className="home-canvas" role="region" aria-label="Portfolio canvas" tabIndex={0} ref={canvasRef}>
       <div className="canvas-head">
-        <div className="mode-tabs" role="tablist" aria-label="Portfolio work">
-          <button role="tab" id="tab-product" aria-selected={mode === 'product'} aria-controls="panel-product" className={mode === 'product' ? 'is-active' : ''} onClick={() => changeMode('product')} onKeyDown={moveTab}><Icon name="product" />Product design</button>
-          <button role="tab" id="tab-branding" aria-selected={mode === 'branding'} aria-controls="panel-branding" className={mode === 'branding' ? 'is-active' : ''} onClick={() => changeMode('branding')} onKeyDown={moveTab}><Icon name="brand" />Branding</button>
-          <button role="tab" id="tab-lab" aria-selected={mode === 'lab'} aria-controls="panel-lab" className={mode === 'lab' ? 'is-active' : ''} onClick={() => changeMode('lab')} onKeyDown={moveTab}><Icon name="lab" />Lab</button>
-          <button role="tab" id="tab-sandbox" aria-selected={mode === 'sandbox'} aria-controls="panel-sandbox" className={mode === 'sandbox' ? 'is-active' : ''} onClick={() => changeMode('sandbox')} onKeyDown={moveTab}><Icon name="sandbox" />Sandbox</button>
-        </div>
-        <button className="slash-sound-toggle" type="button" onClick={toggleSlashSound} aria-pressed={!slashMuted} aria-label={`Navigation slash sound ${slashMuted ? 'off' : 'on'}. ${slashMuted ? 'Enable' : 'Mute'} sound`}><span aria-hidden="true">{slashMuted ? '◌' : '◉'}</span>SFX {slashMuted ? 'OFF' : 'ON'}</button>
+        <strong className="canvas-title">{mode === 'home' ? 'Home' : isProjects ? 'Projects' : mode === 'toolkit' ? 'Toolkit' : 'About'}</strong>
+        <SocialLinks />
+        <a className="canvas-contact" href={`mailto:${contact.email}`}><Icon name="mail" />Schedule a call</a>
       </div>
-      <header className="canvas-intro" aria-labelledby="canvas-intro-title">
-        <span>{intro.eyebrow}</span>
-        <h2 id="canvas-intro-title">{intro.line}<br /><em>{intro.accent}</em></h2>
-        <p>{intro.note}</p>
-      </header>
-      {mode === 'product' ? <section className="home-panel" key="product" id="panel-product" role="tabpanel" aria-labelledby="tab-product">
-        <h2 className="visually-hidden">Product design</h2>
+      {mode === 'home' ? <section className="home-panel home-landing" key="home" aria-label="Malik introduction">
+        <div className="home-landing-copy">
+          <h2>Product Designer <span>&amp; Brand Designer</span></h2>
+          <p>I design and build digital products end to end, from <strong>discovery to production-ready prototypes.</strong> I also build visual identities that stay coherent across product, campaign, print and digital experiences.</p>
+          <small>Lagos, Nigeria · Open to full-time remote roles</small>
+        </div>
+        <button type="button" className="home-landing-visual" onClick={() => changeMode(lastProjectMode)} aria-label="Open Malik's projects"><img src="/site-preview.jpg" alt="Selected work from Malik's product and brand design portfolio" /></button>
+      </section> : mode === 'product' ? <section className="home-panel" key="product" id="panel-product" role="tabpanel" aria-labelledby="tab-product">
+        <div className="projects-heading"><h2>Projects</h2>{projectTabs}</div>
         <ProjectStack entries={workProjects.map(project => ({ id: project.slug, index: project.index, title: project.name, descriptor: productLine[project.slug] ?? project.category?.replace(/ \/ /g, ' · ') ?? project.status, live: true, slug: project.slug, label: `P/ ${project.index}`, cover: project.cover, externalUrl: project.externalUrl, mediaNote: project.status === 'LIVE WEBSITE' ? 'Website capture coming soon' : project.status === 'CASE STUDY · MEDIA IN PROGRESS' ? 'Case-study media in progress' : undefined }))} onOpen={slug => foldToProject(() => onProjectOpen(slug))} anchor="product-anchor" />
       </section> : mode === 'branding' ? <section className="home-panel" key="branding" id="panel-branding" role="tabpanel" aria-labelledby="tab-branding">
-        <h2 className="visually-hidden">Branding</h2>
+        <div className="projects-heading"><h2>Projects</h2>{projectTabs}</div>
         <ProjectStack entries={brandingIndex.map(project => ({ id: project.id, index: project.index, title: project.title, descriptor: project.descriptor, live: true, slug: project.slug, label: `B/ ${project.index}`, cover: project.cover }))} onOpen={slug => foldToProject(() => onBrandProjectOpen(slug))} anchor="branding-anchor" />
       </section> : mode === 'lab' ? <section className="home-panel" key="lab" id="panel-lab" role="tabpanel" aria-labelledby="tab-lab">
-        <h2 className="visually-hidden">Lab</h2>
+        <div className="projects-heading"><h2>Projects</h2>{projectTabs}</div>
         {labExperiments.length ? <div className="work-gallery" id="lab-anchor">
           {labExperiments.map(experiment => <button key={experiment.slug} className={`work-tile tile-standard lab-card lab-card-${experiment.slug}`} onClick={() => { if (experiment.slug === 'scythe-night' && window.matchMedia('(max-width: 760px)').matches) { window.location.assign(experiment.liveUrl!); return } foldWithinPortfolio(() => setActiveLab(experiment)) }} aria-label={`${experiment.title} : ${experiment.slug === 'scythe-night' ? 'play game' : 'open interactive preview'}`}>
             <span className="tile-visual" aria-hidden="true">{experiment.cover ? <img src={experiment.cover} alt="" /> : <span className="tile-pending">Image coming soon</span>}</span>
@@ -921,7 +901,7 @@ function HomeShell({ theme, onToggleTheme, onProjectOpen, onBrandProjectOpen }: 
           <p className="empty-note">New things will appear here as I build them.</p>
         </div>}
       </section> : mode === 'sandbox' ? <section className="home-panel sandbox-panel" key="sandbox" id="panel-sandbox" role="tabpanel" aria-labelledby="tab-sandbox">
-        <h2 className="visually-hidden">Sandbox</h2>
+        <div className="projects-heading"><h2>Projects</h2>{projectTabs}</div>
         <div className="sandbox-gallery" id="sandbox-anchor" aria-label="Design explorations">
           {sandboxExplorations.map(({ title, image }) => <figure className="sandbox-piece" key={image}>
             <button type="button" onClick={event => { sandboxTriggerRef.current = event.currentTarget; setActiveSandbox({ title, image }) }} aria-label={`View ${title} enlarged`}>
@@ -930,15 +910,26 @@ function HomeShell({ theme, onToggleTheme, onProjectOpen, onBrandProjectOpen }: 
             <figcaption>{title}</figcaption>
           </figure>)}
         </div>
+      </section> : mode === 'toolkit' ? <section className="home-panel toolkit-panel" key="toolkit" id="panel-toolkit" aria-labelledby="toolkit-title">
+        <h2 id="toolkit-title">Toolkit</h2>
+        <section className="toolkit-activity"><h3>Activity</h3><div className="toolkit-tabs"><button className="is-active">Design systems</button><button>AI workflow</button></div><div className="toolkit-signal" aria-label="A practical workflow from product thinking to shipped interfaces"><span>DISCOVER</span><i /><span>STRUCTURE</span><i /><span>PROTOTYPE</span><i /><span>SHIP</span></div></section>
+        <section className="toolkit-use"><h3>What I use</h3><div className="toolkit-tabs"><button className="is-active">Skills</button><button>AI skills</button><button>Tools</button><button>Methods</button></div><div className="toolkit-groups"><article><span>Design</span><p>Product strategy · UX architecture · Interaction design · Visual systems · Brand identity · Art direction</p></article><article><span>Build</span><p>Production-ready prototyping · HTML · CSS · React collaboration · Design QA</p></article><article><span>AI</span><p>AI product design · Prompt systems · Agent workflows · Evaluation thinking · Responsible AI patterns</p></article><article><span>Tools</span><p>Figma · FigJam · Claude · ChatGPT · Codex · Adobe Creative Suite · Framer</p></article></div></section>
+        <section className="toolkit-methods"><h3>Design principles</h3><div className="toolkit-groups"><article><span>Trust &amp; explainability</span><p>Make enough of a system visible for people to make informed decisions.</p></article><article><span>Systems thinking</span><p>Look for relationships, constraints, and effects beyond a single screen.</p></article><article><span>Human-centred AI</span><p>Use intelligence to support judgement while keeping meaningful decisions with people.</p></article><article><span>Privacy &amp; identity</span><p>Treat the information people share as a responsibility, not just an input.</p></article><article><span>Financial inclusion</span><p>Make complex financial experiences clearer and more accessible.</p></article><article><span>Design to build</span><p>Let implementation sharpen the design and expose assumptions early.</p></article></div></section>
+        <section className="toolkit-process"><h3>How I work</h3><ol><li><b>01</b><span>Understand</span><p>Map the problem, people, context, and constraints.</p></li><li><b>02</b><span>Simplify</span><p>Reduce complexity without removing what matters.</p></li><li><b>03</b><span>Prototype</span><p>Make assumptions tangible enough to test.</p></li><li><b>04</b><span>Evaluate</span><p>Observe what works, fails, and remains unclear.</p></li><li><b>05</b><span>Refine</span><p>Improve behaviour, clarity, and implementation.</p></li><li><b>06</b><span>Ship</span><p>Move the work into reality and learn from use.</p></li></ol></section>
       </section> : <section className="home-panel" key="about" id="panel-about" role="tabpanel" aria-labelledby="rail-about">
         <h2 className="visually-hidden">About Malik</h2>
         <AboutEditorial experienceRecords={experienceRecords} />
       </section>}
-      {mode !== 'about' && <button className="canvas-more" onClick={() => changeMode('about')}>
-        <span className="canvas-more-copy"><small>BEYOND THE PROJECTS</small><strong>Meet the person<br />behind the pixels.</strong><em>Experience · process · principles</em></span>
-        <span className="canvas-more-action">More about Malik <b aria-hidden="true">↗</b></span>
-      </button>}
     </div>
+    {mode === 'about'
+      ? <SectionDirectoryRail sections={aboutSections} activeSection={activeAboutSection} onSectionOpen={scrollAboutSection} />
+      : <ProjectDirectoryRail projects={directoryProjects} onOpen={slug => foldToProject(() => onProjectOpen(slug))} />}
+    <nav className="yrmn-dock" aria-label="Site navigation">
+      <a href="/#home" className={mode === 'home' ? 'is-active' : ''} onClick={event => { event.preventDefault(); changeMode('home') }}><Icon name="home" /><span>Home</span></a>
+      <a href="/#projects" className={isProjects ? 'is-active' : ''} onClick={event => { event.preventDefault(); changeMode(lastProjectMode) }}><Icon name="product" /><span>Projects</span></a>
+      <a href="/#about" className={mode === 'about' ? 'is-active' : ''} onClick={event => { event.preventDefault(); changeMode('about') }}><Icon name="user" /><span>About</span></a>
+      <a href="/#toolkit" className={mode === 'toolkit' ? 'is-active' : ''} onClick={event => { event.preventDefault(); changeMode('toolkit') }}><Icon name="lab" /><span>Toolkit</span></a>
+    </nav>
     {activeLab && createPortal(<div className="lab-preview-overlay" role="dialog" aria-modal="true" aria-labelledby="lab-preview-title" onMouseDown={event => { if (event.target === event.currentTarget) setActiveLab(null) }}>
       <div className={`lab-preview-panel lab-preview-${activeLab.previewMode ?? 'mobile'}`}>
         <div className="lab-preview-head"><div><span>LIVE EXPERIMENT</span><h2 id="lab-preview-title">{activeLab.title}</h2></div><button type="button" onClick={() => setActiveLab(null)} aria-label={`Close ${activeLab.title} preview`}>CLOSE <span aria-hidden="true">×</span></button></div>
@@ -958,20 +949,25 @@ function HomeShell({ theme, onToggleTheme, onProjectOpen, onBrandProjectOpen }: 
 type ProjectStackEntry = { id: string; index: string; title: string; descriptor: string; live: boolean; slug: string; label: string; cover?: string | null; externalUrl?: string; mediaNote?: string }
 const displayProjectTitle = (title: string) => title.toLocaleLowerCase().replace(/(^|[\s/-])\p{L}/gu, letter => letter.toLocaleUpperCase())
 function ProjectStack({ entries, onOpen, anchor }: { entries: ProjectStackEntry[]; onOpen: (slug: string) => void; anchor: string }) {
+  const meta = (entry: ProjectStackEntry) => <span className="project-stack-meta">
+    <span className="project-stack-icon">{entry.cover && /\.(avif|gif|jpe?g|png|webp)(?:\?.*)?$/i.test(entry.cover) ? <img src={entry.cover} alt="" /> : <Icon name="product" />}</span>
+    <span className="project-stack-info"><span className="project-stack-title">{displayProjectTitle(entry.title)}</span><span className="project-stack-tags">{entry.descriptor.split(/\s*[·/]\s*/).filter(Boolean).map(tag => <small key={tag}>{tag}</small>)}</span></span>
+    <span className="project-stack-year">{entry.slug === 'finlancer-app' ? '2025' : '2026'}</span>
+  </span>
   return <div className="project-stack" id={anchor}>
     {entries.map(entry => entry.externalUrl
       ? <a key={entry.id} className="project-stack-project is-live" href={entry.externalUrl} target="_blank" rel="noreferrer" aria-label={`${entry.title} : visit live website`}>
           <ProjectStackMedia label={entry.label} source={entry.cover} note={entry.mediaNote} className={entry.slug === 'roomwise' ? 'roomwise-cover' : ''} poster={entry.slug === 'roomwise' ? '/roomwise/videos/roomwise-00-thumbnail-loop.jpg' : entry.slug === 'finlancer-app' ? '/finlancer-app/videos/03-home.jpg' : undefined} />
-          <span className="project-stack-meta"><span className="project-stack-title">{displayProjectTitle(entry.title)}</span><span className="project-stack-desc">{entry.descriptor}</span></span>
+          {meta(entry)}
         </a>
       : entry.live
       ? <button key={entry.id} type="button" className="project-stack-project is-live" onClick={() => onOpen(entry.slug)} aria-label={`${entry.title} : open case study`}>
           <ProjectStackMedia label={entry.label} source={entry.cover} note={entry.mediaNote} className={entry.slug === 'roomwise' ? 'roomwise-cover' : ''} poster={entry.slug === 'roomwise' ? '/roomwise/videos/roomwise-00-thumbnail-loop.jpg' : entry.slug === 'finlancer-app' ? '/finlancer-app/videos/03-home.jpg' : undefined} />
-          <span className="project-stack-meta"><span className="project-stack-title">{displayProjectTitle(entry.title)}</span><span className="project-stack-desc">{entry.descriptor}</span></span>
+          {meta(entry)}
         </button>
       : <div key={entry.id} className="project-stack-project is-future">
           <ProjectStackMedia label={entry.label} note="Case study in preparation" />
-          <span className="project-stack-meta"><span className="project-stack-title">{displayProjectTitle(entry.title)}</span><span className="project-stack-desc">{entry.descriptor}</span></span>
+          {meta(entry)}
         </div>)}
   </div>
 }
