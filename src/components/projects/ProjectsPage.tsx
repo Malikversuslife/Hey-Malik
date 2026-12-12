@@ -102,17 +102,10 @@ export function ProjectsPage({ mode, onModeChange, onProductOpen, onBrandOpen, o
   onLabOpen: (experiment: LabExperiment, trigger: HTMLButtonElement) => void
   onSandboxOpen: (item: SandboxExploration, trigger: HTMLButtonElement) => void
 }) {
-  const intro: Record<ProjectMode, string | null> = {
-    product: null,
-    branding: null,
-    lab: `${labExperiments.length} small builds, made to learn in public.`,
-    sandbox: `${sandboxExplorations.length} visual studies, made without a brief.`
-  }
   return <section className="pj-page" aria-labelledby="projects-title">
     <header className="pj-head">
       <h2 id="projects-title">Projects</h2>
       <Segmented tabs={SEGMENT_TABS} value={mode} onChange={onModeChange} label="Project categories" />
-      {intro[mode] && <p className="pj-intro">{intro[mode]}</p>}
     </header>
 
     <div role="tabpanel" id={`panel-${mode}`} aria-labelledby={`tab-${mode}`} key={mode}>

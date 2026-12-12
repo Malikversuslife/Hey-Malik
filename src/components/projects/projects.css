@@ -3,7 +3,6 @@
 .pj-page { font-family:var(--sh-font); color:var(--sh-ink); }
 .pj-head { display:flex; flex-direction:column; align-items:flex-start; gap:20px; margin-bottom:32px; }
 .pj-head h2 { margin:0; font:500 32px/44px var(--sh-font); letter-spacing:-.01em; text-wrap:balance; }
-.pj-intro { margin:-4px 0 0; color:var(--sh-muted); font:400 14px/20px var(--sh-font); }
 
 /* Segmented control with a sliding selection. */
 .pj-tabs { position:relative; display:inline-flex; gap:2px; max-width:100%; padding:4px; overflow-x:auto; scrollbar-width:none; border-radius:10px; background:var(--sh-bg); }
