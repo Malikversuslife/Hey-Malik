@@ -5,13 +5,15 @@ export function ProjectStackMedia({
   note = 'Real project capture to be added',
   className = '',
   source,
-  poster
+  poster,
+  baseClassName = 'project-stack-media'
 }: {
   label: string
   note?: string
   className?: string
   source?: string | null
   poster?: string
+  baseClassName?: string
 }) {
   const mediaRef = useRef<HTMLSpanElement>(null)
   const videoRef = useRef<HTMLVideoElement>(null)
@@ -52,7 +54,7 @@ export function ProjectStackMedia({
   }, [shouldLoadVideo, source])
 
   return (
-    <span ref={mediaRef} className={`project-stack-media${className ? ` ${className}` : ''}`} aria-hidden="true">
+    <span ref={mediaRef} className={`${baseClassName}${className ? ` ${className}` : ''}`} aria-hidden="true">
       {source
         ? isVideo
           ? <video ref={videoRef} src={shouldLoadVideo ? source : undefined} poster={resolvedPoster} muted loop playsInline preload="metadata" />

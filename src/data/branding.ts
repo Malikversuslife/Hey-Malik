@@ -82,6 +82,16 @@ const finlancerBrandGallery: BrandMediaData[] = ([
   alt: `Finlancer brand identity: ${title}`
 }))
 
+// Header facts in the reference's style: "Brand Identity · Packaging" becomes "Identity, packaging".
+const compactScope = (descriptor: string) => {
+  const parts = descriptor.split(/\s*[·/]\s*/).filter(Boolean)
+  const kept = parts.length > 1 ? parts.filter(part => !/^brand$/i.test(part)).map(part => part.replace(/^Brand\s+(?=Identity$)/i, '')) : parts
+  return compactList(kept.join(' · '))
+}
+const compactList = (value: string) => value.split(/\s*·\s*/).filter(Boolean)
+  .map((part, index) => index ? part.toLowerCase() : part.charAt(0).toUpperCase() + part.slice(1).toLowerCase())
+  .join(', ')
+
 function galleryProject(config: {
   slug: string
   number: string
@@ -109,9 +119,9 @@ function galleryProject(config: {
     intro: config.intro,
     meta: [
       { label: 'ROLE', value: config.role ?? 'Brand & Visual Designer' },
-      { label: 'SCOPE', value: config.descriptor },
-      { label: 'PLATFORM', value: config.platform ?? 'Digital + Physical Touchpoints' },
-      { label: 'PROJECT TYPE', value: config.projectType ?? 'Brand Identity' },
+      { label: 'SCOPE', value: compactScope(config.descriptor) },
+      { label: 'PLATFORM', value: config.platform ? compactList(config.platform) : 'Digital & print' },
+      { label: 'PROJECT TYPE', value: config.projectType ? compactList(config.projectType) : 'Brand identity' },
       { label: 'YEAR', value: config.year }
     ],
     hero: config.hero ?? { index: 1, title: 'HERO IMAGE', ratio: 'ultra-wide' },

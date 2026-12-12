@@ -25,6 +25,21 @@ export type LabExperiment = {
 
 export const labExperiments: LabExperiment[] = [
   {
+    id: '004', slug: 'promise-card', title: 'PROMISE CARD', year: '2026',
+    category: 'WEB APP / CULTURAL NOSTALGIA',
+    question: 'HOW MIGHT A CHILDHOOD FESTIVE TRADITION LIVE ON DIGITALLY WITHOUT LOSING ITS CHARM?',
+    summary: 'Remember promise cards? Create a personalised card, share it with friends and family, and collect gift promises written by hand, just like the old days.',
+    experiment: 'Promise Card brings back the little printed card children in the ’90s and early 2000s gave older relatives at festive celebrations, so they could write down the gifts they promised. It keeps the vintage paper textures, handwritten entries and traditional layouts, and adds custom themes, personal sharing links, passwordless Google sign-in, handwritten signatures, promise and fulfilment tracking, downloadable cards and WhatsApp sharing. Recipients can make a promise without creating an account.',
+    learning: [
+      'Familiar paper textures, handwriting and layouts carry the nostalgia of the original card into a digital one.',
+      'Letting people promise without an account keeps the experience simple across generations.',
+      'Sharing links, downloads and WhatsApp bring an offline ritual into the way people connect today.',
+    ],
+    tools: ['CUSTOM THEMES', 'GOOGLE SIGN-IN', 'HANDWRITTEN SIGNATURES', 'PROMISE TRACKING'],
+    cover: '/promise-card-lab.webp', media: '/promise-card-lab.webp',
+    liveUrl: 'https://promise-card-one.vercel.app/', aiTool: 'OpenAI (Codex)', previewMode: 'mobile', status: 'SHIPPED',
+  },
+  {
     id: '003', slug: 'scythe-night', title: 'SCYTHE NIGHT', year: '2026',
     category: 'INTERACTIVE GAME / STORYTELLING',
     question: 'HOW CAN TWO STORIES SHARE ONE HAUNTED NIGHT?',

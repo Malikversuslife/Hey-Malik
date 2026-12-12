@@ -1,0 +1,2 @@
+/* The old site stylesheet sits in a lower cascade layer: any unlayered style from the new shell and pages wins over it regardless of specificity. Remove once the legacy rules are retired. */
+@import './styles.css' layer(legacy);

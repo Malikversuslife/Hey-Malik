@@ -1,0 +1,30 @@
+/* Home fills the centre column exactly; the visual takes whatever height is left. */
+.app-content.home-shell.home-mode-home { box-sizing:border-box; display:flex !important; flex-direction:column !important; height:100%; padding-bottom:0 !important; }
+.app-content.home-mode-home .home-canvas { display:flex !important; flex-direction:column !important; flex:1 !important; min-height:0 !important; height:auto !important; max-width:none !important; padding:0 !important; }
+
+.hm-page { box-sizing:border-box; display:flex; flex-direction:column; align-items:center; flex:1; min-height:440px; padding:6dvh 24px 64px; font-family:var(--sh-font); color:var(--sh-ink); text-align:center; }
+.hm-copy { display:flex; flex-direction:column; align-items:center; gap:12px; width:100%; }
+.hm-lead { max-width:600px; }
+.hm-title { margin:0 0 20px; font:600 40px/48px var(--sh-font); letter-spacing:-.025em; text-wrap:balance; }
+.hm-title span { color:var(--sh-faint); font-weight:500; }
+.hm-lead { margin:0; color:var(--sh-muted); font:400 16px/22px var(--sh-font); text-wrap:balance; }
+.hm-lead strong { color:var(--sh-ink); font-weight:400; }
+.hm-meta { margin:0; color:var(--sh-faint); font:400 14px/20px var(--sh-font); }
+
+.hm-visual { position:relative; display:block; flex:1; min-height:0; width:100%; margin-top:16px; pointer-events:none; user-select:none; }
+/* The scene box keeps the image's ratio; HeroScene sets --scene-w so it fits the space left and Home never scrolls. */
+.hm-scene { position:absolute; bottom:0; left:50%; display:block; width:var(--scene-w, min(100%, 648px)); aspect-ratio:2000 / 1153; transform:translateX(-50%); }
+.hm-scene-base { display:block; width:100%; height:100%; }
+.hm-scene-screen { position:absolute; top:0; left:0; overflow:hidden; transform-origin:0 0; background:#f6f5fb; }
+.hm-scene-screen video { position:absolute; max-width:none; }
+.hm-scene-glare { position:absolute; inset:0; background:linear-gradient(118deg, rgba(255,255,255,.14) 0%, rgba(255,255,255,.03) 40%, transparent 62%); }
+.hm-scene-head { position:absolute; background:url('/hero/malik-head-turn.webp') no-repeat 0 0; }
+
+@media (max-width:639px) {
+  /* As in the reference: one screen, the visual sits on the bottom edge above the dock,
+     and the image's built-in side margins bleed off the edges. */
+  .hm-page { min-height:0; padding:32px 16px 72px; }
+  .hm-title { font-size:30px; line-height:36px; margin-bottom:12px; }
+  .hm-visual { flex:1 0 auto; min-height:calc((100vw - 32px) * .67); overflow-x:clip; }
+  .hm-scene { left:-7.17%; width:116.28%; transform:none; }
+}

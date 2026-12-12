@@ -6,3 +6,9 @@ dist/
 .qa-frames/
 .env
 .env.*
+
+# Local working files: renders, personal documents, editor config
+tmp/
+output/
+.review/
+.claude/

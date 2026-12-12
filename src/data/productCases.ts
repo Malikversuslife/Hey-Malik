@@ -27,15 +27,6 @@ export type ProductCaseMeta = {
   nextProject: string
 }
 
-export type ProductCaseProjectMeta = {
-  slug: string
-  index: string
-  title: string
-  descriptor: string
-  discipline: string
-  note: string
-}
-
 export const productCaseMeta: Record<string, ProductCaseMeta> = {
   prima: {
     slug: 'prima',
@@ -143,12 +134,3 @@ export const productCaseMeta: Record<string, ProductCaseMeta> = {
   }
 }
 
-export const productCaseProjectMeta: Record<string, ProductCaseProjectMeta> = {
-  prima: { slug: 'prima', index: '01', title: 'PRIMA', descriptor: 'AI · Fintech', discipline: 'Product Design · AI', note: 'AI-assisted verification OS for decentralized payments.' },
-  nomi: { slug: 'nomi', index: '02', title: 'NOMI', descriptor: 'AI · Education', discipline: 'Product Design · AI', note: 'An adaptive learning companion that responds to how the learner learns.' },
-  hanya: { slug: 'hanya', index: '04', title: 'HANYA', descriptor: 'Healthcare · AI', discipline: 'Product Design · AI', note: 'AI-assisted healthcare navigation built around guidance, safety and human judgement.' },
-  yousewire: { slug: 'yousewire', index: '05', title: 'YOUSEWIRE', descriptor: 'Fintech', discipline: 'Product Design · Fintech', note: 'A cross-border financial system for personal and business money.' },
-  'anansi-gallery': { slug: 'anansi-gallery', index: '07', title: 'ANANSI GALLERY', descriptor: 'Immersive Web · Art', discipline: 'Product Design · Immersive Web', note: 'A browser-based art journey built around atmosphere, access, and personal expression.' },
-  roomwise: { slug: 'roomwise', index: '08', title: 'ROOMWISE', descriptor: 'Proptech · Mobile', discipline: 'Product Design · Proptech', note: 'A property app concept that makes a home’s actual dimensions visible while browsing.' },
-  'finlancer-app': { slug: 'finlancer-app', index: '09', title: 'FINLANCER', descriptor: 'Fintech · Mobile', discipline: 'Product Design · Fintech', note: 'An iOS money app that helps freelancers understand what each payment means.' }
-}

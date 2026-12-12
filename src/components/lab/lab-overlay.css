@@ -1,0 +1,25 @@
+/* Lab experiments open in an in-app overlay with the live build inside. */
+.lab-overlay { position:fixed; inset:0; z-index:1000; display:grid; place-items:center; padding:24px; background:rgba(8,9,11,.72); backdrop-filter:blur(8px); animation:lab-overlay-in .2s ease-out; }
+.lab-overlay-panel { display:flex; flex-direction:column; width:min(100%, 1240px); height:min(100%, 860px); overflow:hidden; border:.8px solid var(--sh-line-strong); border-radius:24px; background:var(--sh-panel); color:var(--sh-ink); font-family:var(--sh-font); box-shadow:0 30px 90px rgba(0,0,0,.35); }
+.lab-overlay-panel.is-mobile { width:min(100%, 440px); }
+.lab-overlay-head { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:12px 12px 12px 20px; border-bottom:.8px solid var(--sh-line); }
+.lab-overlay-heading { min-width:0; }
+.lab-overlay-heading h2 { margin:0; overflow:hidden; color:var(--sh-ink); font:500 16px/22px var(--sh-font); letter-spacing:normal; text-overflow:ellipsis; white-space:nowrap; text-transform:none; }
+.lab-overlay-heading p { margin:2px 0 0; overflow:hidden; color:var(--sh-faint); font:500 12px/16px var(--sh-font); text-overflow:ellipsis; white-space:nowrap; }
+.lab-overlay-actions { display:flex; flex:none; align-items:center; gap:8px; }
+.lab-overlay-open { display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 12px; border-radius:8px; background:var(--sh-active-bg); color:var(--sh-active-ink); font:500 13px/1 var(--sh-font); text-decoration:none; white-space:nowrap; transition:opacity .15s; }
+.lab-overlay-open:hover { opacity:.86; }
+.lab-overlay-open svg { width:14px; height:14px; }
+.lab-overlay-close { display:grid; place-items:center; width:32px; height:32px; padding:0; border:.8px solid var(--sh-line-strong); border-radius:8px; background:var(--sh-elevated); color:var(--sh-ink); cursor:pointer; transition:background .15s; }
+.lab-overlay-close:hover { background:var(--sh-hover); }
+.lab-overlay-close svg { width:16px; height:16px; }
+.lab-overlay :is(.lab-overlay-open, .lab-overlay-close):focus-visible { outline:2px solid var(--sh-ink); outline-offset:2px; }
+.lab-overlay-frame { flex:1; min-height:0; background:var(--sh-elevated); }
+.lab-overlay-frame :is(iframe, img) { display:block; width:100%; height:100%; border:0; object-fit:contain; }
+@keyframes lab-overlay-in { from { opacity:0 } to { opacity:1 } }
+@media (prefers-reduced-motion:reduce) { .lab-overlay { animation:none; } }
+@media (max-width:639px) {
+  .lab-overlay { padding:0; }
+  .lab-overlay-panel, .lab-overlay-panel.is-mobile { width:100%; height:100%; border:0; border-radius:0; }
+  .lab-overlay-open { padding:0 10px; }
+}

@@ -1,26 +1,15 @@
-import { Icon } from '../Icon'
-import { contact } from '../../data/contact'
-import { Fragment, useEffect, useRef } from 'react'
-import type { BrandMediaData, BrandProject, BrandRatio, BrandSegment } from '../../data/branding'
-import { brandProjects } from '../../data/branding'
+import { brandLogos } from '../../data/logos'
+import { useEffect, useRef } from 'react'
+import type { BrandMediaData, BrandProject, BrandRatio } from '../../data/branding'
+import { brandProjects, brandingIndex } from '../../data/branding'
+import { CaseActions } from '../shell/CaseActions'
+import { CaseStudyBody } from '../case/CaseStudy'
+import { brandCases } from '../../data/cases/brands'
+import { displayTitle, sentenceCase } from '../work/ProductCase'
 
 function pad(value: number) { return String(value).padStart(2, '0') }
 
-function standardGallery(segments: BrandSegment[], limit = 19) {
-  const items: BrandSegment[] = []
-  segments.forEach(segment => {
-    if (segment.kind === 'media' || segment.kind === 'video') items.push(segment)
-    if (segment.kind === 'pair') items.push({ kind: 'media', media: segment.left }, { kind: 'media', media: segment.right })
-    if (segment.kind === 'grid') items.push(...segment.tiles.map(media => ({ kind: 'media' as const, media })))
-  })
-  return items.slice(0, limit)
-}
-
-function Lines({ text }: { text: string }) {
-  return <>{text.split('\n').map((line, index) => <Fragment key={index}>{index > 0 && <br />}{line}</Fragment>)}</>
-}
-
-export function BrandMedia({ media, priority = false }: { media: BrandMediaData; priority?: boolean }) {
+function BrandMedia({ media, priority = false }: { media: BrandMediaData; priority?: boolean }) {
   const ratio: BrandRatio = media.ratio ?? '16:9'
   const frame = media.source ? (
     <img src={media.source} alt={media.alt ?? ''} loading={priority ? 'eager' : 'lazy'} decoding="async" fetchPriority={priority ? 'high' : 'low'} />
@@ -30,89 +19,29 @@ export function BrandMedia({ media, priority = false }: { media: BrandMediaData;
   return <figure className="brand-media brand-reveal" data-ratio={ratio}>{frame}</figure>
 }
 
-export function BrandVideo({ index, title, ratio = '9:16', source, poster, alt }: { index: number; title: string; ratio?: BrandRatio; caption?: string; source?: string; poster?: string; alt?: string }) {
-  const video = source ? (
-    <video src={source} poster={poster} controls playsInline preload="none" aria-label={alt ?? `${pad(index)} / ${title}`} />
-  ) : (
-    <div className="brand-media-frame" role="img" aria-label={`${pad(index)} / ${title}`} />
-  )
-  return <figure className="brand-media brand-reveal" data-ratio={ratio}>{video}</figure>
-}
-
-export function BrandPair({ left, right }: { left: BrandMediaData; right: BrandMediaData }) {
-  return <div className="brand-pair"><BrandMedia media={left} /><BrandMedia media={right} /></div>
-}
-
-export function BrandGrid({ tiles }: { tiles: BrandMediaData[] }) {
-  return <div className="brand-grid">{tiles.map((tile, index) => <BrandMedia key={index} media={tile} />)}</div>
-}
-
-export function BrandStatement({ text }: { text: string }) {
-  return <h2 className="brand-statement brand-reveal"><Lines text={text} /></h2>
-}
-
-export function BrandCopy({ text }: { text: string }) {
-  return <p className="brand-copy brand-reveal">{text}</p>
-}
-
-export function BrandQuote({ text, source }: { text: string; source?: string }) {
-  return <blockquote className="brand-quote brand-reveal"><p>{text}</p>{source && <footer>{source}</footer>}</blockquote>
-}
-
-export function BrandSectionLabel({ number, title, id }: { number: string; title: string; id?: string }) {
-  return <h2 className="brand-movement-label" id={id}><b>{number}</b><span>/ {title.toLowerCase()}</span></h2>
-}
-
-export function BrandSpacer({ tall = false }: { tall?: boolean }) {
-  return <div className={`brand-spacer${tall ? ' is-tall' : ''}`} />
-}
-
-export function BrandNextProject({ next, onNext }: { next: BrandProject['next']; onNext?: (slug: string) => void }) {
-  const available = next.available !== false && !!onNext
-  const label = <span className="brand-next-eyebrow">NEXT PROJECT <b>{next.name}</b></span>
-  return <footer className="brand-next">{label}
-    {available
-      ? <button type="button" className="brand-next-link" onClick={() => onNext!(next.slug)} aria-label={`Open next project: ${next.name}`}><span className="brand-next-name"><Lines text={next.name} /></span><span className="brand-next-meta"><small>{next.note}</small><Icon name="arrowRight" className="brand-next-arrow" /></span></button>
-      : <div className="brand-next-link is-future"><span className="brand-next-name"><Lines text={next.name} /></span><span className="brand-next-meta"><small>{next.note}</small></span></div>}
-  </footer>
-}
+const flat = (text: string) => text.replace(/\s*\n\s*/g, ' ')
 
 function BrandHero({ project }: { project: BrandProject }) {
-  const narrative = project.movements.filter(movement => movement.segments.some(segment => ['copy', 'statement', 'quote', 'label'].includes(segment.kind)))
-  return <header className="brand-hero" id="top">
-    <BrandMedia media={{ ...project.hero, caption: project.hero.caption ?? project.movements.flatMap(movement => movement.segments).find((segment): segment is Extract<BrandSegment, { kind: 'media' }> => segment.kind === 'media' && segment.media.index === project.hero.index && segment.media.title === project.hero.title)?.media.caption }} priority />
-    <div className="brand-overview">
-      <dl className="brand-meta">
-        {project.meta.map(entry => <div key={entry.label}><dt>{entry.label}</dt><dd>{entry.value}</dd></div>)}
-      </dl>
-      <div className="brand-story">
-        <h1 className="brand-hero-title"><Lines text={project.tagline} /></h1>
-        <p className="brand-descriptor">{project.descriptor}</p>
-        <p className="brand-intro">{project.intro}</p>
-        {narrative.length > 0 && <details className="brand-story-details" open>
-          <summary><span className="brand-expand-label">Expand info</span><span className="brand-collapse-label">Less info</span><Icon name="arrowRight" /></summary>
-          <div className="brand-story-expanded">{narrative.map(movement => <section key={movement.id} aria-labelledby={`${movement.id}-story-title`}>
-            <h2 id={`${movement.id}-story-title`}>{movement.title.toLowerCase()}</h2>
-            {movement.segments.filter(segment => ['copy', 'statement', 'quote', 'label'].includes(segment.kind)).map((segment, index) => <BrandSegmentRenderer key={index} segment={segment} />)}
-          </section>)}</div>
-        </details>}
+  const title = displayTitle(flat(project.name))
+  const metaValue = (label: string) => project.meta.find(entry => entry.label === label)?.value
+  const tags = (brandingIndex.find(entry => entry.slug === project.slug)?.descriptor ?? 'Brand identity').split(/\s*[·/]\s*/).filter(Boolean)
+  const facts = project.meta.filter(entry => entry.label !== 'YEAR').slice(0, 4)
+  return <header className="pc-hero" id="top">
+    <CaseActions title={title} text={flat(project.tagline)} />
+    <div className="pc-hero-opening">
+      <span className="pc-project-icon" aria-hidden="true">{brandLogos[project.slug] ? <img src={brandLogos[project.slug]} alt="" decoding="async" /> : title.charAt(0)}</span>
+      <div className="pc-hero-heading">
+        <h1 className="pc-hero-title" id="project-title">{title}</h1>
+        <span className="pc-hero-chips">{tags.map(tag => <span className="pc-hero-chip" key={tag}>{tag}</span>)}</span>
       </div>
+      {metaValue('YEAR') && <span className="pc-hero-year">{metaValue('YEAR')}</span>}
     </div>
+    <p className="pc-hero-descriptor">{sentenceCase(flat(project.tagline))}</p>
+    <dl className="pc-meta">
+      {facts.map(entry => <div className="pc-meta-row" key={entry.label}><dt>{entry.label === 'PROJECT TYPE' ? 'Type' : sentenceCase(entry.label)}</dt><dd>{entry.value}</dd></div>)}
+    </dl>
+    <div className="pc-hero-media"><BrandMedia media={project.hero} priority /></div>
   </header>
-}
-
-function BrandSegmentRenderer({ segment }: { segment: BrandSegment }) {
-  switch (segment.kind) {
-    case 'label': return <span className="brand-segment-label">{segment.text}</span>
-    case 'statement': return <BrandStatement text={segment.text} />
-    case 'copy': return <BrandCopy text={segment.text} />
-    case 'media': return <BrandMedia media={segment.media} />
-    case 'pair': return <BrandPair left={segment.left} right={segment.right} />
-    case 'grid': return <BrandGrid tiles={segment.tiles} />
-    case 'video': return <BrandVideo index={segment.index} title={segment.title} ratio={segment.ratio} caption={segment.caption} source={segment.source} poster={segment.poster} alt={segment.alt} />
-    case 'quote': return <BrandQuote text={segment.text} source={segment.source} />
-    case 'spacer': return <BrandSpacer tall={segment.tall} />
-  }
 }
 
 export function BrandCase({ project, onNext }: { project?: BrandProject; onNext: (slug: string) => void }) {
@@ -138,15 +67,10 @@ export function BrandCase({ project, onNext }: { project?: BrandProject; onNext:
       {fallback && <button className="brand-preparation-back" onClick={() => onNext(fallback.slug)}>← BACK TO {fallback.name}</button>}
     </section>
   }
-  const gallerySegments = standardGallery(project.movements.flatMap(movement => movement.segments
-    .filter(segment => ['media', 'pair', 'grid', 'video'].includes(segment.kind))
-    .filter(segment => !(segment.kind === 'media' && segment.media.index === project.hero.index && segment.media.title === project.hero.title))), project.slug === 'finlancer' ? Infinity : 19)
+  const content = brandCases[project.slug]
   return <article className={`brand-case brand-world-${project.world}`} ref={rootRef} data-world={project.world} id={project.slug}>
     <BrandHero project={project} />
-    <div className="brand-gallery" aria-label={`${project.name} brand gallery`}>
-      {gallerySegments.map((segment, index) => <BrandSegmentRenderer key={`${project.slug}-${index}`} segment={segment} />)}
-    </div>
-    <div className="brand-contact"><a href={`mailto:${contact.email}`}>Start a project <Icon name="arrowUpRight" /></a></div>
-    <BrandNextProject next={project.next} onNext={onNext} />
+    {content && <CaseStudyBody content={content} />}
   </article>
 }
+
