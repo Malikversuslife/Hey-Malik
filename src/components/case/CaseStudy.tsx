@@ -36,10 +36,14 @@ export type CaseDecision = CaseBlock & {
   flow?: CaseFlow
   map?: CaseNavMapData
   compare?: CaseCompare
+  /** Shown large inside the decision, in order. 'half' items sit two to a row. */
+  media?: CaseMediaItem[]
 }
 
 export type CaseMediaItem = {
   src: string
+  /** Smaller copy of a still, used on narrow screens. */
+  small?: string
   poster?: string
   title: string
   caption: string
@@ -56,8 +60,6 @@ export type CaseStudyContent = {
   reflection?: CaseBlock
   media: CaseMediaItem[]
 }
-
-const pad = (value: number) => String(value).padStart(2, '0')
 
 function BlockContent({ block }: { block: CaseBlock }) {
   return <>
@@ -86,14 +88,14 @@ function Decisions({ id, decisions }: { id: string; decisions: CaseDecision[] })
   return <section className="pc-section" id={id}>
     <h2 className="pc-section-label">Key decisions</h2>
     <ol className="cs-decisions">
-      {decisions.map((decision, index) => <li className="cs-decision" key={decision.title}>
-        <span className="cs-decision-index" aria-hidden="true">{pad(index + 1)}</span>
+      {decisions.map(decision => <li className="cs-decision" key={decision.title}>
         <div className="pc-section-body cs-decision-body">
           <h3 className="cs-decision-title">{decision.title}</h3>
           <BlockContent block={{ statement: decision.statement, body: decision.body, question: decision.question }} />
           {decision.flow && <CaseFlowDiagram flow={decision.flow} />}
           {decision.map && <CaseNavMap map={decision.map} />}
           {decision.compare && <ProductCaseCompare label={decision.compare.label} left={decision.compare.left} right={decision.compare.right} />}
+          {decision.media && <Figures media={decision.media} />}
           <BlockContent block={{ points: decision.points, note: decision.note, links: decision.links }} />
         </div>
       </li>)}
@@ -139,6 +141,21 @@ function Lightbox({ media, index, onIndex, onClose }: { media: CaseMediaItem[]; 
       <p>{item.caption}</p>
     </div>
   </div>, document.body)
+}
+
+function Figures({ media }: { media: CaseMediaItem[] }) {
+  const [open, setOpen] = useState<number | null>(null)
+  return <div className="cs-figures">
+    {media.map((item, index) => <figure className="cs-figure" data-layout={item.layout ?? 'full'} key={item.src}>
+      <button type="button" className="cs-figure-button" onClick={() => setOpen(index)} aria-label={`Open ${item.title}`}>
+        <img src={item.src} srcSet={item.small ? `${item.small} 1000w, ${item.src} 2000w` : undefined}
+          sizes={item.small ? (item.layout === 'half' ? '(max-width: 639px) 100vw, 390px' : '(max-width: 767px) 100vw, 780px') : undefined}
+          alt="" loading="lazy" decoding="async" />
+      </button>
+      <figcaption className="cs-media-caption">{item.caption}</figcaption>
+    </figure>)}
+    {open !== null && <Lightbox media={media} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
+  </div>
 }
 
 function Gallery({ id, media }: { id: string; media: CaseMediaItem[] }) {

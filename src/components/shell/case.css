@@ -142,12 +142,27 @@
 
 /* Case study system: key decisions */
 .new-case .cs-decisions { display:flex; flex-direction:column; margin:0; padding:0; list-style:none; }
-.new-case .cs-decision { display:grid; grid-template-columns:32px minmax(0,1fr); gap:16px; padding:32px 0; border-top:.8px solid var(--sh-line); }
+.new-case .cs-decision { padding:32px 0; border-top:.8px solid var(--sh-line); }
 .new-case .cs-decision:first-child { padding-top:0; border-top:0; }
 .new-case .cs-decision:last-child { padding-bottom:0; }
-.new-case .cs-decision-index { color:var(--sh-faint); font:500 12px/20px var(--sh-font); font-variant-numeric:tabular-nums; }
 .new-case .cs-decision-title { margin:0; color:var(--sh-muted); font:500 14px/20px var(--sh-font); }
 .new-case .cs-decision-body > .cs-decision-title + .pc-statement.pc-statement.pc-statement { margin-top:-8px; }
+
+/* Case study system: boards shown large inside a decision */
+.new-case .cs-figures { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 16px; }
+.new-case .cs-figure { display:flex; flex-direction:column; gap:8px; min-width:0; margin:0; }
+.new-case .cs-figure[data-layout='full'] { grid-column:1 / -1; }
+.new-case .cs-figure-button { display:block; width:100%; padding:0; overflow:hidden; border:.8px solid var(--sh-line-strong); border-radius:24px; background:var(--sh-elevated); aspect-ratio:16/9; cursor:zoom-in; }
+.new-case .cs-figure[data-layout='half'] .cs-figure-button { border-radius:16px; }
+.new-case .cs-figure-button img { display:block; width:100%; height:100%; object-fit:cover; }
+.new-case .cs-figure-button:focus-visible { outline:2px solid var(--sh-ink); outline-offset:2px; }
+@media (max-width:639px) {
+  .new-case .cs-figures { grid-template-columns:minmax(0,1fr); }
+  .new-case .cs-figure .cs-figure-button { border-radius:16px; }
+}
+
+/* SIDE B's hero is a 16:9 board with type near its edges */
+.new-case .brand-world-sideb .pc-hero-media .brand-media { aspect-ratio:16/9; }
 
 /* Case study system: links */
 .new-case .cs-links { display:flex; flex-wrap:wrap; gap:8px; }
@@ -205,7 +220,7 @@
 }
 
 @media (max-width:639px) {
-  .new-case .cs-decision { grid-template-columns:minmax(0,1fr); gap:8px; padding:24px 0; }
+  .new-case .cs-decision { padding:24px 0; }
 }
 
 /* Tool badges sit after the industry badges, outlined so the two read as separate groups */

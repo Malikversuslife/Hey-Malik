@@ -1,4 +1,4 @@
-import type { CaseStudyContent } from '../../components/case/CaseStudy'
+import type { CaseMediaItem, CaseStudyContent } from '../../components/case/CaseStudy'
 import { brandProjects, type BrandMediaData } from '../branding'
 
 type BrandText = Omit<CaseStudyContent, 'slug' | 'media'> & {
@@ -27,45 +27,100 @@ function toCase(slug: string, text: BrandText): CaseStudyContent {
   }
 }
 
+const sideB = (file: string, title: string, caption: string, layout: CaseMediaItem['layout'] = 'full'): CaseMediaItem =>
+  ({ src: `/side-b/${file}.webp`, small: `/side-b/${file}-sm.webp`, title, caption, layout })
+
 export const brandCases: Record<string, CaseStudyContent> = {
   'side-b': toCase('side-b', {
     overview: {
-      statement: 'Old stuff. New socks.',
-      body: ['SIDE B is a sock label built on a simple belief: the objects we stop noticing deserve as much attention as the ones we talk about. This pilot walks a full brand arc, from first mark to product world, packaging, campaign and digital space, for the people who dress for themselves.'],
+      statement: 'Every pair is a tape.',
+      body: ['SIDE B is a sock label built around old objects. Every pair works like a cassette: it has a name, a number, a colour and one old object with a story. The label stays the same and everything else can change.'],
     },
     problem: {
-      statement: 'Socks are the most ordinary object in the drawer.',
-      body: ['Socks are old stuff: repeated daily, worn without ceremony, noticed last. SIDE B starts where most brands stop looking.'],
+      statement: 'Socks are the most ordinary thing in the drawer.',
+      body: ['They get worn every day and noticed last. SIDE B needed a reason to pick one pair over another, and a system that could take a new drop without being redesigned each time.'],
     },
     role: { statement: 'Brand and visual designer.', points: ['Brand identity', 'Packaging', 'Art direction', 'Campaign and digital'] },
     decisions: [
-      { title: 'Identity', statement: 'A small icon. A bigger story.', body: ['The mark had to live on a hang tag, hold its own on a sock, and survive a billboard three stories up.'] },
-      { title: 'Visual language', statement: 'Illustration and photography share one voice.', body: ['The drawn world extends what the real world gives it.'] },
-      { title: 'Product world', statement: 'Press play.', body: ['A sock is the closest a brand gets to living with you, so each drop carries its own object and colour.'] },
-      { title: 'Packaging', statement: 'The same point of view, from box to catalogue.', body: ['Packaging carries the same point of view as the sock, from the shipping box to the catalogue.'] },
+      {
+        title: 'Idea', statement: 'One label that never moves.',
+        body: ['A tape label already knows how to hold a name, a number and a stripe. I used it as the layout for the whole brand, so a new drop only needs a new name, colour and object.'],
+        media: [
+          sideB('idea', 'Every pair is a tape', 'The idea on one page.'),
+          sideB('tape-label', 'The tape label', 'The five parts of the label: name, number, stripe, window and sign-off.'),
+          sideB('five-tapes', 'Five tapes', 'The first five drops, each with its own colour.'),
+        ],
+      },
+      {
+        title: 'Logo', statement: 'A leaning clover and a soft, heavy wordmark.',
+        body: ['The clover is a little off balance on purpose. I measured both drawings from one clover petal, so the lean, the gaps and the clear space can be repeated exactly.'],
+        media: [
+          sideB('logo', 'Logo', 'Clover, wordmark and one promise underlined.'),
+          sideB('clover-grid', 'The clover, measured', 'One petal is the unit for everything else.'),
+          sideB('logo-grid', 'The logo, measured', 'How the letters climb, where they touch and how much room they need.'),
+        ],
+      },
+      {
+        title: 'Colour and type', statement: 'One drop, one colour.',
+        body: ['Navy, cream and cherry are always there. Each drop then picks one lead colour and one stripe. The knit shades are for fabric backgrounds on screen, so large areas of colour feel like the product.'],
+        media: [
+          sideB('colour-palette', 'Colour', 'Flat colours, with softer knit shades for fabric backgrounds.'),
+          sideB('headline', 'Headline type', 'Bagel Fat One: loud, round and easy to read.'),
+        ],
+      },
+      {
+        title: 'Product', statement: 'Stitched, never printed.',
+        body: ['Each drop gets one object, drawn with a thick navy outline and flat colour. The same object is embroidered on both socks, on the outside of the leg.'],
+        media: [
+          sideB('collection', 'The collection', 'Walkman, TV, Skate, Arcade and The Pair.'),
+          sideB('stitching', 'Embroidery', 'The stitching up close.'),
+          sideB('drawings', 'Drawings', 'The drawings behind the embroidery, boxes and stickers.'),
+        ],
+      },
+      {
+        title: 'Packaging', statement: 'Find your drop from across the shop.',
+        body: ['The label sits in the same place on every box, so the range lines up in a row. Swing tags follow the same layout, and stickers carry the drawings onto lockers, laptops and decks.'],
+        media: [
+          sideB('boxes', 'Boxes', 'The full range, side by side.'),
+          sideB('box-opened', 'Box opened', 'The object on the lid is the one on the socks inside.', 'half'),
+          sideB('swing-tags', 'Swing tags', 'Same label, same circle, one hole at the top.', 'half'),
+          sideB('stickers', 'Stickers', 'For anything else you own.'),
+        ],
+      },
+      {
+        title: 'Campaign', statement: 'Dry, soft and real.',
+        body: ['Every pair is shown with the object it is named after, in soft window light on plain paper. When people wear them, we stay below the knee and keep real walls and real ground in the frame.'],
+        media: [
+          sideB('lagos', 'Lagos', 'The TV pair, worn on a Lagos street.'),
+          sideB('campaign-set', 'Campaign set', 'Skate, TV and Arcade, each with its object.'),
+          sideB('on-the-leg', 'On the leg', 'The rules for showing socks being worn.'),
+          sideB('posters', 'Posters', 'Three posters, one line of type each.'),
+        ],
+      },
+      {
+        title: 'Digital', statement: 'Photo first, one line, one thing to tap.',
+        body: ['Stories and the shop use the same colours, type and tape label as the boxes. I also built the shop as a clickable prototype, so you can open a drop, look through the photos and add a pair to the bag.'],
+        media: [
+          sideB('website', 'Website', 'The shop on a laptop.'),
+          sideB('website-pages', 'Website pages', 'Home and product pages.', 'half'),
+          sideB('stories-phone', 'Stories on phone', 'Three drops as stories.', 'half'),
+        ],
+      },
     ],
     outcome: {
-      statement: 'A full brand arc across product, campaign and digital.',
-      body: ['The campaign treats the sock like a cultural artefact: big enough to claim the street, small enough to be worn. Online, the same voice works at thumb-motion size across feed, story, store and reel.'],
+      statement: 'One label, five drops, every surface.',
+      body: ['The result is a full identity that runs from the logo to socks, boxes, tags, posters, stories and a shop. A sixth drop would need a name, a number, two colours and one drawing.'],
     },
     captions: {
-      'LOGO SYSTEM': ['Logo system', 'The clover mark and wordmark with the “Old stuff. New socks.” line.'],
-      'CONSTRUCTION GRID': ['Construction grid', 'How the clover is built, and the clear space and minimum sizes that keep it legible on a tag.'],
-      'COLOUR STUDY': ['Colour study', 'The palette tested on real objects, from a backpack to a skateboard.'],
-      'ILLUSTRATION SYSTEM': ['Illustration system', 'Cassettes, controllers, cherries and trainers drawn as one cast of characters.'],
-      'REAL × ILLUSTRATED': ['Real × illustrated', 'Photographed objects and drawn graphics sharing the same scene.'],
-      'DROP 001': ['Drop 001', 'Blue, with a cassette motif.'],
-      'DROP 002': ['Drop 002', 'Cream with a blue and red stripe and a TV motif.'],
-      'DROP 003': ['Drop 003', 'Red with a game-controller motif.'],
-      'DROP 004': ['Drop 004', 'Yellow with a cassette-player motif.'],
-      'DROP 005': ['Drop 005', 'Green with a skateboard motif.'],
-      'DROP 006': ['Drop 006', 'Purple, shot in an arcade setting.'],
-      'DROP 007': ['Drop 007', 'A mismatched pair: one yellow, one purple.'],
-      'EMBROIDERY DETAIL': ['Embroidery detail', 'The wordmark and patches stitched at sock scale.'],
-      'TAGS AND LABELS': ['Tags and labels', 'Hang tags, woven labels and stickers carrying the brand lines.'],
-      'ALL PACKAGING': ['Packaging family', 'Illustrated boxes, one for each drop.'],
-      'FRAME 22': ['Tote', 'A canvas tote using the illustration system.'],
-      'FRAME 35': ['Campaign still', 'White socks with the “A small icon. A bigger story.” line.'],
+      'LOGO SIZES': ['Logo sizes', 'Full logo, short logo and clover, and when to use each one.'],
+      'LOGO ON COLOUR': ['Logo on colour', 'The short logo on all eight brand colours.'],
+      'LOGO MISUSE': ['Logo misuse', 'Six things to avoid.'],
+      'COLOUR PAIRS': ['Colour pairs', 'Text and background pairs, with their contrast.'],
+      'TYPE SYSTEM': ['Type system', 'Bagel Fat One, Inter and Permanent Marker.'],
+      'THE TAPE': ['The tape', 'The label on a cassette.'],
+      'PHOTOGRAPHY RULES': ['Photography rules', 'Light, fabric, set and object.'],
+      'STORIES': ['Stories', 'Six stories from one layout.'],
+      'WEBSITE ON PHONE': ['Website on phone', 'The shop at phone size.'],
     },
   }),
   'the-kim-couture': toCase('the-kim-couture', {

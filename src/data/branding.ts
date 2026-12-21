@@ -58,7 +58,7 @@ export const brandingIndex: BrandingIndexProject[] = [
   { id: 'b-finlancer', index: '001', slug: 'finlancer', title: 'FINLANCER', category: 'BRANDING', descriptor: 'Brand / Visual Identity', ratio: '16:9', caseStudy: 'live', cover: '/finlancer-branding/30-poster-wall.webp' },
   { id: 'b-belsquared', index: '002', slug: 'belsquared', title: 'BELSQUARED', category: 'BRANDING', descriptor: 'Brand Identity · Packaging', ratio: '16:9', caseStudy: 'live', cover: '/Belsquared%20Branding%20Files/04-three-flavour-packaging-family.webp' },
   { id: 'b-the-kim-couture', index: '003', slug: 'the-kim-couture', title: 'THE KIM COUTURE', category: 'BRANDING', descriptor: 'Brand Identity · Fashion', ratio: '3:4', caseStudy: 'live', cover: '/Kim%20Branding%20files/Kim%20Thubnail.webp' },
-  { id: 'b-side-b', index: '004', slug: 'side-b', title: 'SIDE B', category: 'BRANDING', descriptor: 'Brand Identity · Packaging · Art Direction', ratio: 'ultra-wide', caseStudy: 'live', cover: '/Side%20b%20files/Side%20b%20thumbnail.webp' },
+  { id: 'b-side-b', index: '004', slug: 'side-b', title: 'SIDE B', category: 'BRANDING', descriptor: 'Brand Identity · Packaging · Art Direction', ratio: 'ultra-wide', caseStudy: 'live', cover: '/side-b/cover.webp' },
   { id: 'b-nomi', index: '005', slug: 'nomi', title: 'NOMI', category: 'BRANDING', descriptor: 'Brand / Visual Identity', ratio: '1:1', caseStudy: 'live', cover: '/Nomi%20Branding%20Files/Thimbnail.gif' }
 ]
 
@@ -173,35 +173,27 @@ function galleryProject(config: {
 export const brandProjects: BrandProject[] = [
   galleryProject({
     slug: 'side-b', number: '001', name: 'SIDE B', descriptor: 'Brand Identity · Packaging · Art Direction', tagline: 'OLD STUFF.\nNEW SOCKS.',
-    intro: 'SIDE B is a sock label built on a simple belief: the objects we stop noticing deserve as much attention as the ones we talk about. This pilot walks a full brand arc, from first mark to product world, packaging, campaign and digital space, for the people who dress for themselves.', year: '2026', world: 'sideb',
-    hero: { index: 1, title: 'HERO CAMPAIGN IMAGE', ratio: 'ultra-wide', source: '/Side%20b%20files/Hero%20Campaign%20Image.webp' },
+    intro: 'SIDE B is a sock label where every pair works like a cassette tape. It has a name, a number, a colour and one old object with a story.', year: '2026', world: 'sideb',
+    hero: { index: 1, title: 'CAMPAIGN', ratio: '16:9', source: '/side-b/campaign.webp', alt: 'Side B campaign: a yellow and a pink embroidered sock hanging over an old red television, with the line “Old stuff. New socks.”' },
+    // Boards not already shown inside the key decisions (src/data/cases/brands.ts).
     gallery: [
-      { index: 2, title: 'LOGO SYSTEM', ratio: '16:9', source: '/Side%20b%20files/LOGO%20SYSTEM.webp' },
-      { index: 3, title: 'CONSTRUCTION GRID', ratio: '16:9', source: '/Side%20b%20files/CONSTRUCTION%20GRID.webp' },
-      { index: 4, title: 'COLOUR STUDY', ratio: '16:9', source: '/Side%20b%20files/COLOUR%20STUDY.webp' },
-      { index: 5, title: 'ILLUSTRATION SYSTEM', ratio: '16:9', source: '/Side%20b%20files/ILLUSTRATION%20SYSTEM.webp' },
-      { index: 6, title: 'REAL × ILLUSTRATED', ratio: '16:9', source: '/Side%20b%20files/REAL%20%C3%97%20ILLUSTRATED.webp' },
-      { index: 7, title: 'DROP 001', ratio: '4:5', source: '/Side%20b%20files/DROP%20001.webp' },
-      { index: 8, title: 'DROP 002', ratio: '4:5', source: '/Side%20b%20files/DROP%20002.webp' },
-      { index: 9, title: 'DROP 003', ratio: '4:5', source: '/Side%20b%20files/DROP%20003.webp' },
-      { index: 10, title: 'DROP 004', ratio: '4:5', source: '/Side%20b%20files/DROP%20004.webp' },
-      { index: 11, title: 'DROP 005', ratio: '4:5', source: '/Side%20b%20files/DROP%20005.webp' },
-      { index: 12, title: 'DROP 006', ratio: '4:5', source: '/Side%20b%20files/DROP%20006.webp' },
-      { index: 13, title: 'DROP 007', ratio: '4:5', source: '/Side%20b%20files/DROP%20007.webp' },
-      { index: 14, title: 'EMBROIDERY DETAIL', ratio: '4:5', source: '/Side%20b%20files/EMBROIDERY%20DETAIL.webp' },
-      { index: 15, title: 'TAGS AND LABELS', ratio: '16:9', source: '/Side%20b%20files/Tags%20and%20Labels.webp' },
-      { index: 16, title: 'ALL PACKAGING', ratio: '16:9', source: '/Side%20b%20files/All%20Packaging.webp' },
-      { index: 17, title: 'FRAME 22', ratio: '1:1', source: '/Side%20b%20files/Frame%2022.webp' },
-      { index: 18, title: 'FRAME 35', ratio: '1:1', source: '/Side%20b%20files/Frame%2035.webp' }
+      { index: 2, title: 'LOGO SIZES', ratio: '16:9', source: '/side-b/logo-versions.webp' },
+      { index: 3, title: 'LOGO ON COLOUR', ratio: '16:9', source: '/side-b/logo-colour.webp' },
+      { index: 4, title: 'LOGO MISUSE', ratio: '16:9', source: '/side-b/logo-misuse.webp' },
+      { index: 5, title: 'COLOUR PAIRS', ratio: '16:9', source: '/side-b/colour-pairs.webp' },
+      { index: 6, title: 'TYPE SYSTEM', ratio: '16:9', source: '/side-b/type.webp' },
+      { index: 7, title: 'THE TAPE', ratio: '16:9', source: '/side-b/real-tape.webp' },
+      { index: 8, title: 'PHOTOGRAPHY RULES', ratio: '16:9', source: '/side-b/photography.webp' },
+      { index: 9, title: 'STORIES', ratio: '16:9', source: '/side-b/stories.webp' },
+      { index: 10, title: 'WEBSITE ON PHONE', ratio: '16:9', source: '/side-b/website-phone.webp' }
     ],
     story: [
-      { title: 'Premise', copy: 'Socks are old stuff: repeated daily, worn without ceremony, noticed last. SIDE B starts where most brands stop looking, on the most ordinary object in the drawer.' },
-      { title: 'Identity', statement: 'A SMALL ICON.\nA BIGGER STORY.', copy: 'The mark had to live on a hang tag, hold its own on a sock, and survive a billboard three stories up.' },
-      { title: 'Visual Language', copy: 'Illustration and photography share one voice; the drawn world extends what the real world gives it.' },
-      { title: 'Product World', statement: 'PRESS PLAY.', copy: 'A sock is the closest a brand gets to living with you.' },
-      { title: 'Packaging', copy: 'Packaging carries the same point of view as the sock, from the shipping box to the catalogue.' },
-      { title: 'Campaign', statement: 'OLD STUFF.\nNEW SOCKS.', copy: 'The campaign treats the sock like a cultural artefact: big enough to claim the street, small enough to be worn.' },
-      { title: 'Digital World', copy: 'The same voice at thumb-motion size: feed, story, store and reel.' }
+      { title: 'Premise', statement: 'EVERY PAIR IS A TAPE.', copy: 'Side B is the side worth turning over for. Every pair has a name, a number, a colour and one old object with a story.' },
+      { title: 'Identity', copy: 'A leaning clover, a soft heavy wordmark and one promise underlined.' },
+      { title: 'Product', copy: 'Five drops, each with one object, stitched and never printed.' },
+      { title: 'Packaging', copy: 'The tape label sits in the same place on every box and tag.' },
+      { title: 'Campaign', statement: 'OLD STUFF.\nNEW SOCKS.', copy: 'Socks photographed with the objects they are named after, then worn on the street.' },
+      { title: 'Digital', copy: 'Stories, a shop and a clickable prototype.' }
     ], next: { name: 'THE KIM COUTURE', slug: 'the-kim-couture', note: 'Brand Identity · Fashion' }
   }),
   galleryProject({ slug: 'the-kim-couture', number: '002', name: 'THE KIM COUTURE', descriptor: 'Brand Identity · Fashion', tagline: 'MADE TO BE\nREMEMBERED.', intro: 'A fashion identity shaped through elegance, confidence, and a clear visual point of view.', year: '2022', world: 'kim',
