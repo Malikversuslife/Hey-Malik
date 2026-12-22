@@ -36,7 +36,7 @@ function BrandHero({ project, headingOnly = false }: { project: BrandProject; he
       </div>
       {metaValue('YEAR') && <span className="pc-hero-year">{metaValue('YEAR')}</span>}
     </div>
-    <p className="pc-hero-descriptor">{sentenceCase(flat(project.tagline))}</p>
+    {!headingOnly && <p className="pc-hero-descriptor">{sentenceCase(flat(project.tagline))}</p>}
     {!headingOnly && <><dl className="pc-meta">
       {facts.map(entry => <div className="pc-meta-row" key={entry.label}><dt>{entry.label === 'PROJECT TYPE' ? 'Type' : sentenceCase(entry.label)}</dt><dd>{entry.value}</dd></div>)}
     </dl>
