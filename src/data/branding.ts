@@ -56,7 +56,7 @@ export type BrandingIndexProject = {
 
 export const brandingIndex: BrandingIndexProject[] = [
   { id: 'b-finlancer', index: '001', slug: 'finlancer', title: 'FINLANCER', category: 'BRANDING', descriptor: 'Brand Identity · Fintech', ratio: '16:9', caseStudy: 'live', cover: '/finlancer/cover.webp' },
-  { id: 'b-belsquared', index: '002', slug: 'belsquared', title: 'BELSQUARED', category: 'BRANDING', descriptor: 'Brand Identity · Packaging', ratio: '16:9', caseStudy: 'live', cover: '/Belsquared%20Branding%20Files/04-three-flavour-packaging-family.webp' },
+  { id: 'b-belsquared', index: '002', slug: 'belsquared', title: 'BELSQUARED', category: 'BRANDING', descriptor: 'Brand Identity · Packaging · Food', ratio: '16:9', caseStudy: 'live', cover: '/belsquared/cover.webp' },
   { id: 'b-the-kim-couture', index: '003', slug: 'the-kim-couture', title: 'THE KIM COUTURE', category: 'BRANDING', descriptor: 'Brand Identity · Fashion', ratio: '3:4', caseStudy: 'live', cover: '/Kim%20Branding%20files/Kim%20Thubnail.webp' },
   { id: 'b-side-b', index: '004', slug: 'side-b', title: 'SIDE B', category: 'BRANDING', descriptor: 'Brand Identity · Packaging · Art Direction', ratio: 'ultra-wide', caseStudy: 'live', cover: '/side-b/cover.webp' },
   { id: 'b-nomi', index: '005', slug: 'nomi', title: 'NOMI', category: 'BRANDING', descriptor: 'Brand Identity · Education', ratio: '16:9', caseStudy: 'live', cover: '/nomi/cover.webp' }
@@ -237,29 +237,19 @@ export const brandProjects: BrandProject[] = [
       { title: 'Visual Language', copy: 'Purple belongs to Nomi. Yellow, mint, blue and pink backgrounds let it stand out, and Nunito sets every word.' },
       { title: 'Application', copy: 'App icon, stickers, a hoodie, business cards, stories, posters and bus shelters.' }
     ], next: { name: 'BELSQUARED', slug: 'belsquared', note: 'Brand Identity · Packaging' } }),
-  galleryProject({ slug: 'belsquared', number: '006', name: 'BELSQUARED', descriptor: 'Brand Identity · Packaging', tagline: 'A LITTLE CRUNCH.\nA LOT OF HAPPY.', intro: 'A joyful identity and packaging system that brings authentic African snacking into everyday moments.', year: '2023', world: 'belsquared', role: 'Founding Product & Brand Designer', platform: 'Packaging · E-commerce · Campaign', projectType: 'Client Brand Identity',
-    hero: { index: 1, title: 'THREE-FLAVOUR PACKAGING FAMILY', ratio: 'ultra-wide', source: '/Belsquared%20Branding%20Files/04-three-flavour-packaging-family.webp' },
+  galleryProject({ slug: 'belsquared', number: '006', name: 'BELSQUARED', descriptor: 'Brand Identity · Packaging', tagline: 'A LITTLE CRUNCH.\nA LOT OF HAPPY.', intro: 'Belsquared Foods makes authentic African chin-chin in Ontario, Canada. The identity starts with its logo, a frying pan, and puts the snack in every picture.', year: '2023', world: 'belsquared', role: 'Founding Product & Brand Designer', platform: 'Packaging · Merchandise · Campaign', projectType: 'Client Brand Identity',
+    hero: { index: 1, title: 'BELSQUARED', ratio: '16:9', source: '/belsquared/hero.webp', alt: 'One golden piece of chin-chin resting on the word “Belsquared” in red, on a sunlit yellow wall' },
+    // Boards not already shown inside the key decisions (src/data/cases/brands.ts).
     gallery: [
-      { index: 2, title: 'TYPOGRAPHY AND COLOUR SYSTEM', ratio: '16:9', source: '/Belsquared%20Branding%20Files/02-typography-and-colour-system.png' },
-      { index: 3, title: 'SIGNATURE FLAVOUR HERO', ratio: '16:9', source: '/Belsquared%20Branding%20Files/03-signature-flavour-hero.webp' },
-      { index: 4, title: 'THREE-FLAVOUR PACKAGING FAMILY', ratio: '16:9', source: '/Belsquared%20Branding%20Files/04-three-flavour-packaging-family.webp' },
-      { index: 5, title: 'PACKAGING PATTERN', ratio: '16:9', source: '/Belsquared%20Branding%20Files/05-packaging-pattern.webp' },
-      { index: 6, title: 'SIGNATURE POUCH ANIMATION', ratio: '16:9', source: '/Belsquared%20Branding%20Files/06-signature-pouch-animation.gif' },
-      { index: 7, title: 'A LITTLE CRUNCH CAMPAIGN', ratio: '16:9', source: '/Belsquared%20Branding%20Files/07-a-little-crunch-campaign.webp' },
-      { index: 8, title: 'COCONUT AND CINNAMON LIFESTYLE', ratio: '16:9', source: '/Belsquared%20Branding%20Files/08-coconut-cinnamon-lifestyle.webp' },
-      { index: 9, title: 'SOCIAL STORY SYSTEM', ratio: '16:9', source: '/Belsquared%20Branding%20Files/09-social-story-system.webp' },
-      { index: 10, title: 'OUTDOOR CAMPAIGN WALL', ratio: '16:9', source: '/Belsquared%20Branding%20Files/10-outdoor-campaign-wall.webp' },
-      { index: 11, title: 'CONSUMER AND SHIPPING TOUCHPOINTS', ratio: '16:9', source: '/Belsquared%20Branding%20Files/11-consumer-and-shipping-touchpoints.webp' },
-      { index: 12, title: 'PICNIC LIFESTYLE', ratio: '16:9', source: '/Belsquared%20Branding%20Files/12-picnic-lifestyle.webp' },
-      { index: 13, title: 'COCONUT BILLBOARD', ratio: '16:9', source: '/Belsquared%20Branding%20Files/13-coconut-billboard.webp' },
-      { index: 14, title: 'PACKAGING AND LIFESTYLE', ratio: '16:9', source: '/Belsquared%20Branding%20Files/14-packaging-and-lifestyle.webp' },
-      { index: 15, title: 'CRUNCH PRODUCT COMPOSITION', ratio: '16:9', source: '/Belsquared%20Branding%20Files/15-crunch-product-composition.webp' },
-      { index: 16, title: 'LOGO ON GINGHAM', ratio: '16:9', source: '/Belsquared%20Branding%20Files/16-logo-on-gingham.webp' }
+      { index: 2, title: 'TWO SIGNATURE PACKS', ratio: '16:9', source: '/belsquared/signature-pair.webp' },
+      { index: 3, title: 'BOWL AND PACK', ratio: '16:9', source: '/belsquared/bowl-pack.webp' },
+      { index: 4, title: 'UP CLOSE', ratio: '16:9', source: '/belsquared/close-up.webp' },
+      { index: 5, title: 'SNACK HAPPY', ratio: '16:9', source: '/belsquared/closing.webp' }
     ], story: [
-    { title: 'Premise', copy: 'Belsquared needed to make authentic African snacks feel familiar, joyful, and easy to recognise across a growing range. The system had to organise flavours and product information without losing the warmth of the food or the people around it.' },
-    { title: 'Identity', statement: 'SIMPLE SHAPES.\nSTRONG RECALL.', copy: 'Clear geometry, bold typography, and repeatable graphic devices create recognition at shelf distance, in a social feed, and throughout the shopping experience.' },
-    { title: 'Visual Language', copy: 'Each flavour receives its own colour and product expression while typography, pattern, composition, and photography hold the family together. The result is flexible enough for campaigns but disciplined enough for packaging.' },
-    { title: 'Packaging', copy: 'The architecture scales across three flavour pouches, shipping touchpoints, social stories, outdoor campaigns, lifestyle imagery, and e-commerce, with one system supporting a customer experience serving more than 1,000 people.' }
-  ], next: { name: 'SIDE B', slug: 'side-b', note: 'Brand Identity · Packaging · Art Direction' } })
+      { title: 'Premise', statement: 'A LITTLE CRUNCH.\nA LOT OF HAPPY.', copy: 'Chin-chin is small golden pieces of fried dough: sweet, crunchy and savoury. The brand is as simple and cheerful as the snack.' },
+      { title: 'Identity', copy: 'The logo is a frying pan, so the brand starts there too. One loud typeface, Shrikhand, says everything big.' },
+      { title: 'Visual Language', copy: 'Signature is red, Coconut is blue and Cinnamon is yellow. The same three colours fill the walls, posters and stories.' },
+      { title: 'Application', copy: 'Three flavour packs, a supermarket shelf, a vending machine, delivery boxes, merchandise, posters and Instagram.' }
+    ], next: { name: 'SIDE B', slug: 'side-b', note: 'Brand Identity · Packaging · Art Direction' } })
 ]
 

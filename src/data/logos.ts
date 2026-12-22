@@ -12,7 +12,7 @@ export const productLogos: Record<string, string> = {
 
 export const brandLogos: Record<string, string> = {
   finlancer: '/logos/finlancer-brand.webp',
-  belsquared: '/logos/belsquared.webp',
+  belsquared: '/logos/belsquared-brand.webp',
   'the-kim-couture': '/logos/kim-couture.webp',
   'side-b': '/logos/side-b.webp',
   nomi: '/logos/nomi-brand.webp',

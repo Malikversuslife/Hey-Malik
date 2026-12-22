@@ -44,7 +44,7 @@ const TESTIMONIALS = [
 const ORG_LOGOS: Record<string, string> = {
   'HNG TECH': '/partner-logos/hng.png',
   'PYTHON NIGERIA': '/partner-logos/pycon-nigeria.png',
-  'BELSQUARED INC.': '/logos/belsquared.webp',
+  'BELSQUARED INC.': '/logos/belsquared-brand.webp',
   'SELF-EMPLOYED': '/favicon.png',
   'EMERJ LLC': '/logos/emerj.webp'
 }

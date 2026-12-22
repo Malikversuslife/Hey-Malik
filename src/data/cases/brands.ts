@@ -36,6 +36,9 @@ const fin = (file: string, title: string, caption: string, layout: CaseMediaItem
 const nomi = (file: string, title: string, caption: string, layout: CaseMediaItem['layout'] = 'full'): CaseMediaItem =>
   ({ src: `/nomi/${file}.webp`, small: `/nomi/${file}-sm.webp`, title, caption, layout })
 
+const bel = (file: string, title: string, caption: string, layout: CaseMediaItem['layout'] = 'full'): CaseMediaItem =>
+  ({ src: `/belsquared/${file}.webp`, small: `/belsquared/${file}-sm.webp`, title, caption, layout })
+
 export const brandCases: Record<string, CaseStudyContent> = {
   'side-b': toCase('side-b', {
     overview: {
@@ -335,35 +338,112 @@ export const brandCases: Record<string, CaseStudyContent> = {
     },
   }),
   belsquared: toCase('belsquared', {
-    overview: { statement: 'A little crunch. A lot of happy.', body: ['A joyful identity and packaging system that brings authentic African snacking into everyday moments.'] },
-    problem: {
-      statement: 'Familiar, joyful and easy to recognise across a growing range.',
-      body: ['Belsquared needed to make authentic African snacks feel familiar and joyful. The system had to organise flavours and product information without losing the warmth of the food or the people around it.'],
+    overview: {
+      statement: 'A little crunch. A lot of happy.',
+      body: ['Belsquared Foods makes authentic African chin-chin in Ontario, Canada: small golden pieces of fried dough that are sweet, crunchy and savoury. It comes in three flavours, Signature, Coconut and Cinnamon. I designed the logo and packs as founding designer, then built a full brand world around them.'],
     },
-    role: { statement: 'Founding product and brand designer.', points: ['Brand identity', 'Packaging', 'E-commerce', 'Campaign'] },
+    problem: {
+      statement: 'Good packs, with no world around them.',
+      body: ['The logo and packs were already on sale and easy to recognise, so they stay exactly as they are. Everything around them was looser. The brand needed one simple idea that could turn a snack bag into posters, merchandise, stories and a shop shelf, for people who may be meeting chin-chin for the first time.'],
+    },
+    role: { statement: 'Founding product and brand designer.', points: ['Brand identity', 'Packaging', 'Art direction', 'Merchandise and campaign'] },
     decisions: [
-      { title: 'Identity', statement: 'Simple shapes. Strong recall.', body: ['Clear geometry, bold typography and repeatable graphic devices create recognition at shelf distance, in a social feed and throughout the shopping experience.'] },
-      { title: 'Visual language', statement: 'One family, a colour for each flavour.', body: ['Each flavour has its own colour and expression while typography, pattern, composition and photography hold the family together: flexible enough for campaigns, disciplined enough for packaging.'] },
+      {
+        title: 'Idea', statement: 'Fresh from the pan.',
+        body: ['The logo is a frying pan, so the brand starts there too. The snack leads every picture, the colours are loud and the lines are short enough to say with your mouth full.'],
+        media: [
+          bel('about', 'About', 'The brand on one page.'),
+          bel('chin-chin', 'Chin-chin', 'The snack itself, laid out like a pattern.'),
+        ],
+      },
+      {
+        title: 'Logo', statement: 'Built like a pan.',
+        body: ['A round body holds the name, the handle carries a ring and an open square sits across from it. That ring is also the measure for the empty space around the logo.'],
+        media: [
+          bel('logo', 'Logo', 'The original logo, unchanged.'),
+          bel('logo-grid', 'Logo grid', 'One ring of clear space on every side.', 'half'),
+          bel('logo-colour', 'Logo on colour', 'On red, blue, yellow and cream.', 'half'),
+        ],
+      },
+      {
+        title: 'Colour and type', statement: 'Three flavours, three colours, one loud typeface.',
+        body: ['The palette comes straight from the packs: red for Signature, blue for Coconut and yellow for Cinnamon. Shrikhand sets the name and every headline. Roboto, already on the packs, does the quiet work.'],
+        media: [
+          bel('colour', 'Colour palette', 'Three flavour colours, with deep red, pan black and cream.'),
+          bel('typography', 'Typography', 'Shrikhand for headlines, Roboto for everything else.'),
+          bel('pattern', 'Pattern', 'The pan from the logo, with chin-chin in it.', 'half'),
+          bel('sketches', 'Line drawings', 'Pan, chin-chin, coconut and cinnamon.', 'half'),
+        ],
+      },
+      {
+        title: 'Packaging', statement: 'Know the flavour from across the aisle.',
+        body: ['Each pack keeps the same layout and changes one thing, its colour. The flavour name sits in the same white panel every time, in English and French where it needs both, with a picture of the snack below it.'],
+        media: [
+          bel('range', 'The range', 'Signature, Coconut and Cinnamon.'),
+          bel('flat-packs', 'Pack artwork', 'The three fronts, flat.'),
+          bel('signature', 'Signature', 'Red, and the original.', 'half'),
+          bel('signature-pack', 'Signature pack', 'The 150g pouch.', 'half'),
+          bel('coconut', 'Coconut', 'Noix de coco, in blue.', 'half'),
+          bel('coconut-pack', 'Coconut pack', 'The 150g pouch.', 'half'),
+          bel('cinnamon', 'Cinnamon', 'Cannelle, in yellow.', 'half'),
+          bel('two-flavours', 'Two flavours', 'Coconut and Cinnamon in the kitchen.', 'half'),
+        ],
+      },
+      {
+        title: 'Happy moments', statement: 'Snacks belong with people.',
+        body: ['The pictures stay close to ordinary days: a picnic, a park bench, a back pocket. Sunlight and bright walls keep them in the same world as the packs.'],
+        media: [
+          bel('friends', 'Friends', 'A bowl to share, in Belsquared caps.'),
+          bel('picnic', 'Picnic', 'Signature on a checked cloth.', 'half'),
+          bel('grass', 'On the grass', 'Three flavours out of one bag.', 'half'),
+          bel('people', 'Snack faces', 'Mid-bite, on yellow and cream.'),
+          bel('worn', 'All five', 'An armful of packs, and a “Crunch.” T-shirt.'),
+          bel('in-hand', 'In hand', 'Cinnamon, held up and in a back pocket.', 'half'),
+          bel('out-and-about', 'Out and about', 'Coconut on a lap, and the tote in town.', 'half'),
+        ],
+      },
+      {
+        title: 'In the shop', statement: 'The colours do the selling.',
+        body: ['Side by side, the packs turn into blocks of red, blue and yellow. The vending machine and delivery box carry the same colours, and the box saves the second half of the line for when you open it.'],
+        media: [
+          bel('shelf', 'Supermarket shelf', 'Grouped by flavour.'),
+          bel('basket', 'Basket', 'One of each.', 'half'),
+          bel('vending', 'Vending machine', 'Twelve packs behind glass.', 'half'),
+          bel('box-closed', 'Delivery box, closed', '“A little crunch.”', 'half'),
+          bel('box-open', 'Delivery box, open', '“A lot of happy.”', 'half'),
+        ],
+      },
+      {
+        title: 'Merchandise', statement: 'One word is enough.',
+        body: ['Merchandise takes one piece of the brand at a time: the name, the logo or a single line. Even the key ring is a small pan.'],
+        media: [
+          bel('merch', 'The set', 'T-shirt, cap, mug, socks and a pan.'),
+          bel('tote', 'Tote', 'The name, large, on canvas.'),
+          bel('tshirt-sticker', 'T-shirt and sticker', '“Snack happy.” and the logo.'),
+          bel('pack-keyring', 'Key ring', 'A pan for your keys.', 'half'),
+          bel('pack-cap', 'Cap', 'The logo on red.', 'half'),
+        ],
+      },
+      {
+        title: 'Campaign and social', statement: 'Say it short. Say it again.',
+        body: ['Posters use a flat colour, a big line and the snack. On Instagram the same pieces become polls, sliders and simple posts, so the voice stays playful without needing a new idea each time.'],
+        media: [
+          bel('billboard', 'Billboard', '“A little crunch. A lot of happy.”'),
+          bel('posters', 'Street posters', 'Three posters, three colours.'),
+          bel('stories', 'Instagram stories', '“Do we share?”, “How loud is yours?” and “Pick a side.”'),
+          bel('feed', 'Instagram feed', 'A post, the profile grid and four tiles.'),
+        ],
+      },
     ],
     outcome: {
-      statement: 'One system for a customer experience serving more than 1,000 people.',
-      body: ['The architecture scales across three flavour pouches, shipping touchpoints, social stories, outdoor campaigns, lifestyle imagery and e-commerce.'],
+      statement: 'Same packs, bigger world.',
+      body: ['The logo and packs did not change, but they now have a place to live, from a story poll to a billboard. The applications here are mock-ups that show how far the system stretches. A new one needs a flavour colour, a short line and some chin-chin.'],
     },
     captions: {
-      'TYPOGRAPHY AND COLOUR SYSTEM': ['Typography and colour', 'Shrikhand and Roboto, with a colour for each flavour.'],
-      'SIGNATURE FLAVOUR HERO': ['Signature flavour', 'The red Signature pouch presented on a tray.'],
-      'PACKAGING PATTERN': ['Packaging pattern', 'The three pouches repeated as a pattern.'],
-      'SIGNATURE POUCH ANIMATION': ['Signature pouch', 'The Signature pouch on its own colour.'],
-      'A LITTLE CRUNCH CAMPAIGN': ['Campaign', '“A little crunch. A lot of happy.”'],
-      'COCONUT AND CINNAMON LIFESTYLE': ['Coconut and cinnamon', 'Lifestyle photography for two flavours.'],
-      'SOCIAL STORY SYSTEM': ['Social stories', 'Story templates: “Made for happy moments.”'],
-      'OUTDOOR CAMPAIGN WALL': ['Outdoor wall', 'The campaign across a street wall.'],
-      'CONSUMER AND SHIPPING TOUCHPOINTS': ['Shipping touchpoints', 'Branded boxes alongside the product moment.'],
-      'PICNIC LIFESTYLE': ['Picnic', 'The pouches in a picnic setting.'],
-      'COCONUT BILLBOARD': ['Billboard', 'The campaign line on a roadside billboard.'],
-      'PACKAGING AND LIFESTYLE': ['Packaging and lifestyle', 'Product and people side by side.'],
-      'CRUNCH PRODUCT COMPOSITION': ['Crunch', 'The product up close with the repeated “Crunch.” line.'],
-      'LOGO ON GINGHAM': ['Logo', 'The roundel logo on blue gingham.'],
+      'TWO SIGNATURE PACKS': ['Two Signature packs', 'With a small pile to start on.'],
+      'BOWL AND PACK': ['Bowl and pack', 'Signature with a full bowl, and Coconut on its own colour.'],
+      'UP CLOSE': ['Up close', 'Nothing but chin-chin.'],
+      'SNACK HAPPY': ['Snack happy', 'The sign-off line.'],
     },
   }),
 }
