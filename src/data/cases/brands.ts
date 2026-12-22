@@ -33,6 +33,9 @@ const sideB = (file: string, title: string, caption: string, layout: CaseMediaIt
 const fin = (file: string, title: string, caption: string, layout: CaseMediaItem['layout'] = 'full'): CaseMediaItem =>
   ({ src: `/finlancer/${file}.webp`, small: `/finlancer/${file}-sm.webp`, title, caption, layout })
 
+const nomi = (file: string, title: string, caption: string, layout: CaseMediaItem['layout'] = 'full'): CaseMediaItem =>
+  ({ src: `/nomi/${file}.webp`, small: `/nomi/${file}-sm.webp`, title, caption, layout })
+
 export const brandCases: Record<string, CaseStudyContent> = {
   'side-b': toCase('side-b', {
     overview: {
@@ -238,39 +241,97 @@ export const brandCases: Record<string, CaseStudyContent> = {
     },
   }),
   nomi: toCase('nomi', {
-    overview: { statement: 'Learning with a personality.', body: ['A warm visual identity for an adaptive learning product that responds to each learner.'] },
-    problem: {
-      statement: 'Adaptive learning can feel abstract or mechanical.',
-      body: ['Nomi needed a brand that made intelligence feel supportive, understandable and personal.'],
+    overview: {
+      statement: 'Nomi learns how you learn.',
+      body: ['Nomi is an AI learning companion for secondary-school students in Maths, Physics, Chemistry and Biology. After every answer it changes what comes next: the next question, the way it explains and the practice that follows. The new identity puts Nomi, the character, at the centre of everything.'],
     },
-    role: { statement: 'Brand and visual designer.', points: ['Product brand identity', 'Character and illustration', 'Digital product', 'Campaign'] },
+    problem: {
+      statement: 'The tutor was hard to take anywhere.',
+      body: ['Nomi the character is the tutor, so it has to appear wherever the product does. In the first identity it was a soft 3D render, which is hard to redraw, animate or print small. The brand needed a Nomi that could show up anywhere, from a browser tab to a bus shelter, and still be the same character.'],
+    },
+    role: { statement: 'Brand and visual designer.', points: ['Brand identity', 'Character design', 'Art direction', 'Campaign and digital'] },
     decisions: [
-      { title: 'Identity', statement: 'Smart enough to feel human.', body: ['A clear learning system paired with a warm personality that can guide, encourage, explain and celebrate progress.'] },
-      { title: 'Visual language', statement: 'One consistent emotional language.', body: ['Colour, rounded forms, character expression, illustration and approachable typography.'] },
+      {
+        title: 'Idea', statement: 'The mascot is the brand.',
+        body: ['The identity starts with Nomi and one short line. The voice comes from the product: a clever, supportive study buddy who never uses guilt or punishment.'],
+        media: [
+          nomi('overview', 'Overview', 'What Nomi does, on one page.'),
+          nomi('voice', 'Logo and voice', 'The wordmark as a sticker, and Nomi’s way of talking: “Nice. You’ve got the pattern.”'),
+        ],
+      },
+      {
+        title: 'Mascot', statement: 'Same character, fewer shapes.',
+        body: ['I redrew Nomi as flat vector shapes and kept the silhouette, the white face and the two oval eyes. Each of the eight moods matches something the product does, such as thinking, encouraging or offering a harder question.'],
+        media: [
+          nomi('before-after', 'Before and after', 'The 3D render and the flat redraw.'),
+          nomi('mascot-construction', 'Construction', 'Front, three-quarter, side and back, as outlines and filled.'),
+          nomi('mascot-vector', 'Vector', 'The supportive mood, with its outlines and anchor points.'),
+          nomi('moods', 'Eight moods', 'Neutral, thinking, curious, encouraging, celebrating, reinforcing, challenge and supportive.'),
+        ],
+      },
+      {
+        title: 'Logo', statement: 'A round wordmark with one mint dot.',
+        body: ['The wordmark is built from the same round forms as the character. For small sizes the icon drops everything except Nomi’s face, so it still reads in a browser tab.'],
+        media: [
+          nomi('logo-construction', 'Construction', 'The wordmark on its grid.'),
+          nomi('app-icon', 'App icon', 'The face at five sizes.', 'half'),
+          nomi('browser-tab', 'Browser tab', 'The smallest place the brand lives.', 'half'),
+        ],
+      },
+      {
+        title: 'Colour and type', statement: 'Purple is Nomi. Everything else is the room.',
+        body: ['Purple belongs to the character first. Bright yellow, mint, blue and pink backgrounds let it stand out, and dark ink carries the text on them. Nunito sets every word, because its rounded ends match the wordmark.'],
+        media: [
+          nomi('colour-primary', 'Primary colours', 'Purple, ink and paper.', 'half'),
+          nomi('colour-secondary', 'Secondary colours', 'Mint, yellow, pink, blue, lilac and deep blue.', 'half'),
+          nomi('typeface', 'Typeface', 'Nunito, in its heaviest weight.'),
+          nomi('playful', 'Playful', 'One word, with Nomi underneath it.'),
+          nomi('curious', 'Curious', 'Letters that move the way the character does.', 'half'),
+          nomi('words', 'Words', 'The five places in the app, set big.', 'half'),
+        ],
+      },
+      {
+        title: 'Learning moments', statement: 'Nomi has a job in every scene.',
+        body: ['Scenes show Nomi doing what the product does: reading notes, weighing up answers, asking a question or staying close when something is hard. Even the missing page has a role for it.'],
+        media: [
+          nomi('answers', 'Weighing answers', 'Nomi with four possible answers.'),
+          nomi('quiz', 'Quiz', 'Nomi beside three choices.', 'half'),
+          nomi('notes', 'An idea', 'Pages of notes on their way to Nomi.', 'half'),
+          nomi('scenes-study', 'Studying', 'Working through notes and on a laptop.'),
+          nomi('scenes-support', 'Support', 'A heart outdoors, and a quiet read.'),
+          nomi('not-found', 'Page not found', '“Hmm,” is how the app’s own missing page begins.'),
+        ],
+      },
+      {
+        title: 'Things to keep', statement: 'Made to be stuck on something.',
+        body: ['A thick white outline turns any mood into a sticker and keeps Nomi clear on any colour. The same stickers move on to laptops and phones, and the wordmark goes large on a hoodie.'],
+        media: [
+          nomi('stickers', 'Stickers', 'Six moods and the wordmark.'),
+          nomi('hoodie', 'Hoodie', 'The wordmark across the chest.'),
+          nomi('laptop', 'Laptop', 'Stickers on a lid and beside the keyboard.'),
+          nomi('cards', 'Business cards', 'Yellow fronts and purple backs.'),
+        ],
+      },
+      {
+        title: 'Out of home', statement: 'One colour, one line, one Nomi.',
+        body: ['Each poster has one flat colour, one short line and one figure, so it can be read from across the street.'],
+        media: [
+          nomi('shelter-day', 'Bus shelter by day', '“Your AI learning companion.”'),
+          nomi('window', 'Window poster', '“Maths, Physics, Chemistry and Biology.”'),
+          nomi('screens', 'Corridor and street screens', '“Learns how you learn.” and “Practice that adapts to you.”'),
+          nomi('shelter-night', 'Bus shelter at night', '“Stuck on a problem? Nomi guides you.”'),
+        ],
+      },
     ],
     outcome: {
-      statement: 'A brand that lives inside the product.',
-      body: ['The brand extends through onboarding, subject discovery, assessed practice, progress, contextual tutoring, campaigns and the marketing website.'],
+      statement: 'One character, every size.',
+      body: ['The identity now runs from a browser tab to a bus shelter with the same Nomi in all of it. A new poster, sticker or screen needs a mood, a colour and one short line.'],
     },
     captions: {
-      'COLOUR SYSTEM': ['Colour system', 'Primary purple with mint, yellow, pink and lavender, plus neutrals for text and surfaces.'],
-      'TYPOGRAPHY': ['Typography', 'A custom wordmark, Bricolage Grotesque for headings and Inter for interface text.'],
-      'APP ICON': ['App icon', 'Nomi on the home screen beside subject icons.'],
-      'FAVICON': ['Favicon', 'The character at browser-tab size.'],
-      'NOMI MOODS': ['Nomi moods', 'The character sheet of expressions used across the product.'],
-      'ILLUSTRATION 1': ['Illustration: reading', 'A learner settled in with a book.'],
-      'ILLUSTRATION 2': ['Illustration: ideas', 'A learner surrounded by notes and Nomi.'],
-      'ILLUSTRATION 3': ['Illustration: planning', 'A learner beside a study calendar.'],
-      'ILLUSTRATION 4': ['Illustration: momentum', 'Nomi on a skateboard.'],
-      'LEARNING DASHBOARD': ['Learning dashboard', 'The identity inside the product dashboard.'],
-      'STATIONERY': ['Notebook', 'A Nomi notebook: “Curiosity builds brighter tomorrows.”'],
-      'SOCIAL MEDIA': ['Social media', 'Posts that pair short lines with Nomi.'],
-      'BANNER': ['Street banners', '“A kinder way to learn” on lamppost banners.'],
-      'BILLBOARD': ['Billboard', '“A kinder way to learn” at billboard scale.'],
-      'MERCH 1': ['Hoodie', 'A cream hoodie with the wordmark.'],
-      'MERCH 2': ['Cap', 'A cap with the character mark.'],
-      'MERCH 3': ['Bottle', 'A water bottle with Nomi.'],
-      'MERCH 4': ['Tote', 'A tote with the celebrating Nomi.'],
+      'BUSINESS CARDS UP CLOSE': ['Business cards up close', 'Front and back, and the pair as a pattern.'],
+      'PRACTICE AND PROGRESS': ['Practice and progress', 'Two words from the app, repeated behind two learners.'],
+      'STORIES': ['Stories', 'Four story layouts from one system.'],
+      'BANNER': ['Banner', 'Nomi on a stack of books.'],
     },
   }),
   belsquared: toCase('belsquared', {

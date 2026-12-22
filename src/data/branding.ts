@@ -59,7 +59,7 @@ export const brandingIndex: BrandingIndexProject[] = [
   { id: 'b-belsquared', index: '002', slug: 'belsquared', title: 'BELSQUARED', category: 'BRANDING', descriptor: 'Brand Identity · Packaging', ratio: '16:9', caseStudy: 'live', cover: '/Belsquared%20Branding%20Files/04-three-flavour-packaging-family.webp' },
   { id: 'b-the-kim-couture', index: '003', slug: 'the-kim-couture', title: 'THE KIM COUTURE', category: 'BRANDING', descriptor: 'Brand Identity · Fashion', ratio: '3:4', caseStudy: 'live', cover: '/Kim%20Branding%20files/Kim%20Thubnail.webp' },
   { id: 'b-side-b', index: '004', slug: 'side-b', title: 'SIDE B', category: 'BRANDING', descriptor: 'Brand Identity · Packaging · Art Direction', ratio: 'ultra-wide', caseStudy: 'live', cover: '/side-b/cover.webp' },
-  { id: 'b-nomi', index: '005', slug: 'nomi', title: 'NOMI', category: 'BRANDING', descriptor: 'Brand / Visual Identity', ratio: '1:1', caseStudy: 'live', cover: '/Nomi%20Branding%20Files/Thimbnail.gif' }
+  { id: 'b-nomi', index: '005', slug: 'nomi', title: 'NOMI', category: 'BRANDING', descriptor: 'Brand Identity · Education', ratio: '16:9', caseStudy: 'live', cover: '/nomi/cover.webp' }
 ]
 
 // Boards not already shown inside the key decisions (src/data/cases/brands.ts).
@@ -223,32 +223,19 @@ export const brandProjects: BrandProject[] = [
     { title: 'Visual Language', copy: 'Bold colour, modular composition, and expressive graphic elements create continuity across speakers, sessions, schedules, and event communication.' },
     { title: 'Event World', copy: 'The identity scales across the website, stage environment, passes, signage, merchandise, social content, and post-event material.' }
   ], next: { name: 'NOMI', slug: 'nomi', note: 'Brand / Visual Identity' } }),
-  galleryProject({ slug: 'nomi', number: '005', name: 'NOMI', descriptor: 'Brand / Visual Identity', tagline: 'LEARNING WITH\nA PERSONALITY.', intro: 'A warm visual identity for an adaptive learning product that responds to each learner.', year: '2022', world: 'nomi', platform: 'Digital Product · Campaign', projectType: 'Product Brand Identity',
-    hero: { index: 1, title: 'CURIOUS BY DESIGN', ratio: 'ultra-wide', source: '/Nomi%20Branding%20Files/hero%20image.webp' },
+  galleryProject({ slug: 'nomi', number: '005', name: 'NOMI', descriptor: 'Brand / Visual Identity', tagline: 'LEARNS HOW\nYOU LEARN.', intro: 'Nomi is an AI learning companion for secondary-school students. The identity puts its character, the tutor, at the centre of everything.', year: '2026', world: 'nomi', platform: 'Digital Product · Campaign', projectType: 'Product Brand Identity',
+    hero: { index: 1, title: 'LEARNS HOW YOU LEARN', ratio: '16:9', source: '/nomi/hero.webp', alt: 'Nomi, a purple character with a white face, looking up from the bottom of a yellow board under the line “Learns how you learn.”' },
+    // Boards not already shown inside the key decisions (src/data/cases/brands.ts).
     gallery: [
-      { index: 3, title: 'COLOUR SYSTEM', ratio: '16:9', source: '/Nomi%20Branding%20Files/colour%20system.png' },
-      { index: 4, title: 'TYPOGRAPHY', ratio: '16:9', source: '/Nomi%20Branding%20Files/typography.webp' },
-      { index: 5, title: 'APP ICON', ratio: '1:1', source: '/Nomi%20Branding%20Files/app%20icon.webp' },
-      { index: 6, title: 'FAVICON', ratio: '1:1', source: '/Nomi%20Branding%20Files/favicon.png' },
-      { index: 2, title: 'NOMI MOODS', ratio: '16:9', source: '/Nomi%20Branding%20Files/Nomi%20moods.jpeg' },
-      { index: 7, title: 'ILLUSTRATION 1', ratio: '16:9', source: '/Nomi%20Branding%20Files/illustration%201.png' },
-      { index: 8, title: 'ILLUSTRATION 2', ratio: '16:9', source: '/Nomi%20Branding%20Files/illustration%202.png' },
-      { index: 9, title: 'ILLUSTRATION 3', ratio: '16:9', source: '/Nomi%20Branding%20Files/illustration%203.png' },
-      { index: 10, title: 'ILLUSTRATION 4', ratio: '16:9', source: '/Nomi%20Branding%20Files/illustration%204.png' },
-      { index: 11, title: 'LEARNING DASHBOARD', ratio: '16:9', source: '/Nomi%20Branding%20Files/Nomi%20Learning%20Dashboard%20Mockup(1).webp' },
-      { index: 12, title: 'STATIONERY', ratio: '16:9', source: '/Nomi%20Branding%20Files/stationery.webp' },
-      { index: 13, title: 'SOCIAL MEDIA', ratio: '16:9', source: '/Nomi%20Branding%20Files/social%20media.webp' },
-      { index: 14, title: 'BANNER', ratio: '3:4', source: '/Nomi%20Branding%20Files/banner.webp' },
-      { index: 15, title: 'BILLBOARD', ratio: '16:9', source: '/Nomi%20Branding%20Files/billboard.webp' },
-      { index: 16, title: 'MERCH 1', ratio: '1:1', source: '/Nomi%20Branding%20Files/merch%201.webp' },
-      { index: 17, title: 'MERCH 2', ratio: '1:1', source: '/Nomi%20Branding%20Files/merch%202.webp' },
-      { index: 18, title: 'MERCH 3', ratio: '1:1', source: '/Nomi%20Branding%20Files/merch%203.webp' },
-      { index: 19, title: 'MERCH 4', ratio: '1:1', source: '/Nomi%20Branding%20Files/merch%204.webp' }
+      { index: 2, title: 'BUSINESS CARDS UP CLOSE', ratio: '16:9', source: '/nomi/cards-pair.webp' },
+      { index: 3, title: 'PRACTICE AND PROGRESS', ratio: '16:9', source: '/nomi/word-squares.webp' },
+      { index: 4, title: 'STORIES', ratio: '16:9', source: '/nomi/stories.webp' },
+      { index: 5, title: 'BANNER', ratio: '16:9', source: '/nomi/banner.webp' }
     ], story: [
-      { title: 'Premise', copy: 'Adaptive learning can feel abstract or mechanical. Nomi needed a brand that made intelligence feel supportive, understandable, and personal.' },
-      { title: 'Identity', statement: 'SMART ENOUGH\nTO FEEL HUMAN.', copy: 'The identity combines a clear learning system with a warm personality that can guide, encourage, explain, and celebrate progress.' },
-      { title: 'Visual Language', copy: 'Colour, rounded forms, character expression, illustration, and approachable typography give the product a consistent emotional language.' },
-      { title: 'Product World', copy: 'The brand extends through onboarding, subject discovery, assessed practice, progress, contextual tutoring, campaigns, and the marketing website.' }
+      { title: 'Premise', statement: 'NOMI LEARNS\nHOW YOU LEARN.', copy: 'After every answer, Nomi changes what comes next. The character is the tutor, so it leads the brand.' },
+      { title: 'Identity', copy: 'A flat redraw of the mascot with eight moods, and a round wordmark with one mint dot.' },
+      { title: 'Visual Language', copy: 'Purple belongs to Nomi. Yellow, mint, blue and pink backgrounds let it stand out, and Nunito sets every word.' },
+      { title: 'Application', copy: 'App icon, stickers, a hoodie, business cards, stories, posters and bus shelters.' }
     ], next: { name: 'BELSQUARED', slug: 'belsquared', note: 'Brand Identity · Packaging' } }),
   galleryProject({ slug: 'belsquared', number: '006', name: 'BELSQUARED', descriptor: 'Brand Identity · Packaging', tagline: 'A LITTLE CRUNCH.\nA LOT OF HAPPY.', intro: 'A joyful identity and packaging system that brings authentic African snacking into everyday moments.', year: '2023', world: 'belsquared', role: 'Founding Product & Brand Designer', platform: 'Packaging · E-commerce · Campaign', projectType: 'Client Brand Identity',
     hero: { index: 1, title: 'THREE-FLAVOUR PACKAGING FAMILY', ratio: 'ultra-wide', source: '/Belsquared%20Branding%20Files/04-three-flavour-packaging-family.webp' },

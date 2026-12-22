@@ -161,8 +161,8 @@
   .new-case .cs-figure .cs-figure-button { border-radius:16px; }
 }
 
-/* SIDE B's and Finlancer's heroes are 16:9 boards with type near their edges */
-.new-case :is(.brand-world-sideb, .brand-world-finlancer) .pc-hero-media .brand-media { aspect-ratio:16/9; }
+/* SIDE B's, Finlancer's and Nomi's heroes are 16:9 boards with type near their edges */
+.new-case :is(.brand-world-sideb, .brand-world-finlancer, .brand-world-nomi) .pc-hero-media .brand-media { aspect-ratio:16/9; }
 
 /* Case study system: links */
 .new-case .cs-links { display:flex; flex-wrap:wrap; gap:8px; }
