@@ -30,6 +30,9 @@ function toCase(slug: string, text: BrandText): CaseStudyContent {
 const sideB = (file: string, title: string, caption: string, layout: CaseMediaItem['layout'] = 'full'): CaseMediaItem =>
   ({ src: `/side-b/${file}.webp`, small: `/side-b/${file}-sm.webp`, title, caption, layout })
 
+const fin = (file: string, title: string, caption: string, layout: CaseMediaItem['layout'] = 'full'): CaseMediaItem =>
+  ({ src: `/finlancer/${file}.webp`, small: `/finlancer/${file}-sm.webp`, title, caption, layout })
+
 export const brandCases: Record<string, CaseStudyContent> = {
   'side-b': toCase('side-b', {
     overview: {
@@ -157,54 +160,81 @@ export const brandCases: Record<string, CaseStudyContent> = {
     },
   }),
   finlancer: toCase('finlancer', {
-    overview: { statement: 'Finance for independent work.', body: ['A visual identity for a financial product built around the realities of independent work.'] },
-    problem: {
-      statement: 'Capable, without the cold language of banking.',
-      body: ['Independent professionals often manage irregular income, tax, invoices, expenses and goals across disconnected tools. Finlancer needed to feel financially capable without adopting the cold, institutional language of traditional banking.'],
+    overview: {
+      statement: 'Every payment, in its place.',
+      body: ['Finlancer is a money app for freelancers. Every payment is split the moment it arrives: what you can use, what is set aside for tax and what goes to your goals. The new identity keeps the existing logo and builds everything else around that one idea.'],
     },
-    role: { statement: 'Product and brand designer.', points: ['Product brand identity', 'Digital product', 'Web', 'Campaign'] },
+    problem: {
+      statement: 'The old identity was about uneven months. The app is about one payment.',
+      body: ['The first identity was built around irregular income, with twelve monthly wordmarks, elastic type and land art. The app does something simpler: it sorts each payment into three places. The brand needed to show that one idea, on every surface.'],
+    },
+    role: { statement: 'Brand and visual designer.', points: ['Brand identity', 'Art direction', 'Campaign', 'Digital'] },
     decisions: [
-      { title: 'Identity', statement: 'Clarity for every move.', body: ['The identity balances the stability expected from a financial product with the flexibility and momentum of freelance work. The mark, word system and structured compositions make variable financial activity feel organised.'] },
-      { title: 'Visual language', statement: 'Complex information, a clear rhythm.', body: ['A disciplined system of type, colour, iconography, grids and interface-led composition. Repetition creates recognition while open space keeps it calm.'] },
-      { title: 'Brand as product infrastructure', statement: 'Designed as infrastructure, not a layer around the product.', body: ['The same rules run through the app, so the brand and the product speak with one voice.'] },
+      {
+        title: 'Idea', statement: 'One payment, three places.',
+        body: ['The logo is already made of three pieces, so the idea came from the logo itself. Each payment goes to three places: yours to use, set aside for tax, and your goals. The line “Every payment, in its place.” says the same thing in words.'],
+        media: [
+          fin('overview', 'Overview', 'The idea on one page.'),
+          fin('collage', 'At a glance', 'People, the symbol and the line together.'),
+        ],
+      },
+      {
+        title: 'Logo', statement: 'The logo stays.',
+        body: ['The logo is the one thing kept from the old brand. Its pieces were recoloured in lavender, navy and mint, and it keeps clear space of a quarter of the symbol’s width on every side.'],
+        media: [
+          fin('logo', 'Logo', 'The symbol and wordmark.'),
+          fin('construction', 'Clear space', 'A quarter of the symbol width on every side.'),
+          fin('logo-detail', 'Logo detail', 'Three parts, one payment.'),
+        ],
+      },
+      {
+        title: 'Colour and type', statement: 'Lavender leads.',
+        body: ['Lavender is the main surface, navy carries small text and mint marks goals. Bricolage Grotesque sets headlines and big amounts, Hanken Grotesk sets text and the app, and DM Mono sets labels.'],
+        media: [
+          fin('type-colour', 'Type and colour', 'Bricolage Grotesque beside the six brand colours.'),
+          fin('portrait-tagline', 'The line', '“Every payment, in its place.” beside a portrait.'),
+        ],
+      },
+      {
+        title: 'People and screens', statement: 'Every phone shows the real app.',
+        body: ['People are shown outdoors and in daylight, using their phones. Every phone shows a screen from the Finlancer app design, and the notifications use items from the app’s own Notifications screen.'],
+        media: [
+          fin('person-app', 'Person and app', 'The tax screen, with three notifications from the app.'),
+          fin('person-phone', 'Person and phone', 'The app held up against a giant wordmark.', 'half'),
+          fin('phone-in-hand', 'Phone in hand', 'The cash screen, out in the city.', 'half'),
+          fin('lifestyle', 'Paid in full', 'A payment’s detail screen beside “Paid in full. Sorted on arrival.”'),
+          fin('friends', 'Friends', 'Two friends with notifications from the app.'),
+        ],
+      },
+      {
+        title: 'Out of home', statement: 'One line, big enough for the street.',
+        body: ['Posters, billboards and lightboxes each carry one headline, one photo and the logo, so they can be read from across the street.'],
+        media: [
+          fin('rooftop', 'Rooftop billboard', '“Know what is yours.” above the city.'),
+          fin('shelter-billboard', 'Shelter and billboard', 'A bus shelter poster and a roadside billboard.'),
+          fin('metro', 'Metro lightbox', '“Paid once. Sorted three ways.” on a platform.', 'half'),
+          fin('plaza-stand', 'Plaza stand', '“Know what is yours.” on a standing sign.', 'half'),
+          fin('wall', 'Wall', '“Every payment, in its place.” along a wall.'),
+        ],
+      },
+      {
+        title: 'Digital', statement: 'The same idea at phone size.',
+        body: ['The app icon is the symbol on lavender. The social profile, the browser tab and the app listing all use it, with the same line.'],
+        media: [
+          fin('website-listing', 'Profile and listing', 'A social profile, a browser tab and the app listing.'),
+          fin('app-icon', 'App icon', 'The lock screen and the app icon.'),
+        ],
+      },
     ],
     outcome: {
-      statement: 'One identity across 108 screens and every touchpoint.',
-      body: ['The identity moves consistently across 108 mobile screens, the website, social communication, outdoor material, stationery and everyday financial touchpoints.'],
+      statement: 'One idea on every surface.',
+      body: ['The identity now runs from the logo to the app, social, the web, posters, billboards, signage and stationery. Every piece repeats the same idea: one payment, three places.'],
     },
     captions: {
-      'STATEMENT': ['Statement', '“Independent work does not move in a straight line,” set beside the brand on a bus shelter.'],
-      'FULL AND QUIET': ['Full and quiet', 'The headline system: some months are full, some are quiet.'],
-      'BOTH': ['Both', '“Your money needs a system that understands both”: the busy month and the slow one, side by side.'],
-      'MONTH GRID': ['Month grid', '“Your work. Your money. In motion.” with a single rising column.'],
-      'MANIFESTO': ['Manifesto', 'Unpredictable income turned into forward motion.'],
-      'SYMBOL': ['Symbol', 'The interlocking mark and wordmark on navy and green.'],
-      'LAND ART': ['Land art', 'The symbol at landscape scale.'],
-      'CONSTRUCTION': ['Construction', 'Four pieces, three colours, one open centre.'],
-      'PEOPLE': ['People', 'Designers, photographers, developers, consultants and writers, each with their own income pattern.'],
-      'TYPEFACE': ['Typeface', 'One typeface with every height: a custom display face beside SF Pro, Inter and Geist Mono.'],
-      'TWELVE WORDMARKS': ['Twelve wordmarks', 'A wordmark for every month, each with a different rhythm.'],
-      'SKYLINE': ['Skyline', 'The wordmark as a row of columns of different heights.'],
-      'COLOUR': ['Colour', 'Navy, green, yellow, calm white and paper.'],
-      'ICONS': ['Icons', 'The functional icon set.'],
-      'ONE PAYMENT': ['One payment', 'A single $2,400 payment split into $1,560, $600 and $240.'],
-      'MONOLITH': ['Monolith', 'The app on a phone in front of the yellow column.'],
-      'INCOME': ['Income', '“Income that adds up”, pairing a stacked-column sculpture with the app’s income card.'],
-      'INVOICES': ['Invoices', '“Invoices that keep moving”, with the invoice list beside it.'],
-      'TAX': ['Tax', '“Tax without the surprise”, with the tax reserve card.'],
-      'GOALS': ['Goals', '“Goals with momentum”, with a savings goal card.'],
-      'IN HAND': ['In hand', 'Intelligence on a phone: everything between getting paid and knowing what to do next.'],
-      'WEBSITE ON LAPTOP': ['Website', 'The marketing site on a laptop.'],
-      'YEAR DESK': ['Year desk', 'Twelve months as a desk object.'],
-      'SOCIAL': ['Social', 'Social posts built from the headline system and app screens.'],
-      'POSTER WALL': ['Poster wall', 'Three posters in yellow, navy and green.'],
-      'BILLBOARD': ['Billboard', '“Every payment, explained” on a city billboard.'],
-      'TOTE': ['Tote', 'A navy tote with the symbol.'],
-      'STATIONERY': ['Stationery', 'Cards, letterhead and envelopes.'],
-      'PIN': ['Pin', 'The symbol as an enamel pin.'],
-      'APP ICON': ['App icon', 'The symbol on the home screen.'],
-      'WATCH': ['Watch', 'An income notification on the wrist.'],
-      'CLOSING': ['Closing', 'Independent by design.'],
+      'COUPLE': ['Couple', 'Two people with notifications from the app, beside the line.'],
+      'SIGN AND STUDIO': ['Sign and studio', 'A projecting sign on a stone building, and the income report on a phone.'],
+      'STATIONERY': ['Stationery', 'Letterhead and envelopes.'],
+      'PORTRAIT': ['Portrait', 'The logo in white over a portrait.'],
     },
   }),
   nomi: toCase('nomi', {
