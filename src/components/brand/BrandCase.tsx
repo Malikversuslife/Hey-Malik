@@ -1,9 +1,9 @@
 import { brandLogos } from '../../data/logos'
 import { useEffect, useRef } from 'react'
 import type { BrandMediaData, BrandProject, BrandRatio } from '../../data/branding'
-import { brandProjects, brandingIndex } from '../../data/branding'
+import { brandProjects, brandingIndex, logofolioBoards } from '../../data/branding'
 import { CaseActions } from '../shell/CaseActions'
-import { CaseStudyBody } from '../case/CaseStudy'
+import { CaseStudyBody, Figures } from '../case/CaseStudy'
 import { brandCases } from '../../data/cases/brands'
 import { displayTitle, sentenceCase } from '../work/ProductCase'
 
@@ -21,7 +21,7 @@ function BrandMedia({ media, priority = false }: { media: BrandMediaData; priori
 
 const flat = (text: string) => text.replace(/\s*\n\s*/g, ' ')
 
-function BrandHero({ project }: { project: BrandProject }) {
+function BrandHero({ project, headingOnly = false }: { project: BrandProject; headingOnly?: boolean }) {
   const title = displayTitle(flat(project.name))
   const metaValue = (label: string) => project.meta.find(entry => entry.label === label)?.value
   const tags = (brandingIndex.find(entry => entry.slug === project.slug)?.descriptor ?? 'Brand identity').split(/\s*[·/]\s*/).filter(Boolean)
@@ -37,12 +37,14 @@ function BrandHero({ project }: { project: BrandProject }) {
       {metaValue('YEAR') && <span className="pc-hero-year">{metaValue('YEAR')}</span>}
     </div>
     <p className="pc-hero-descriptor">{sentenceCase(flat(project.tagline))}</p>
-    <dl className="pc-meta">
+    {!headingOnly && <><dl className="pc-meta">
       {facts.map(entry => <div className="pc-meta-row" key={entry.label}><dt>{entry.label === 'PROJECT TYPE' ? 'Type' : sentenceCase(entry.label)}</dt><dd>{entry.value}</dd></div>)}
     </dl>
-    <div className="pc-hero-media"><BrandMedia media={project.hero} priority /></div>
+    <div className="pc-hero-media"><BrandMedia media={project.hero} priority /></div></>}
   </header>
 }
+
+const logoMedia = logofolioBoards.map(({ file, name }) => ({ src: `/logofolio/${file}.webp`, small: `/logofolio/${file}-sm.webp`, title: name, caption: '' }))
 
 export function BrandCase({ project, onNext }: { project?: BrandProject; onNext: (slug: string) => void }) {
   const rootRef = useRef<HTMLElement>(null)
@@ -67,6 +69,10 @@ export function BrandCase({ project, onNext }: { project?: BrandProject; onNext:
       {fallback && <button className="brand-preparation-back" onClick={() => onNext(fallback.slug)}>← BACK TO {fallback.name}</button>}
     </section>
   }
+  if (project.slug === 'logofolio') return <article className="brand-case" ref={rootRef} id={project.slug}>
+    <BrandHero project={project} headingOnly />
+    <Figures media={logoMedia} />
+  </article>
   const content = brandCases[project.slug]
   return <article className={`brand-case brand-world-${project.world}`} ref={rootRef} data-world={project.world} id={project.slug}>
     <BrandHero project={project} />

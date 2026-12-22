@@ -138,12 +138,12 @@ function Lightbox({ media, index, onIndex, onClose }: { media: CaseMediaItem[]; 
     </div>
     <div className="cs-lightbox-copy">
       <h3>{item.title}</h3>
-      <p>{item.caption}</p>
+      {item.caption && <p>{item.caption}</p>}
     </div>
   </div>, document.body)
 }
 
-function Figures({ media }: { media: CaseMediaItem[] }) {
+export function Figures({ media }: { media: CaseMediaItem[] }) {
   const [open, setOpen] = useState<number | null>(null)
   return <div className="cs-figures">
     {media.map((item, index) => <figure className="cs-figure" data-layout={item.layout ?? 'full'} key={item.src}>
@@ -152,7 +152,7 @@ function Figures({ media }: { media: CaseMediaItem[] }) {
           sizes={item.small ? (item.layout === 'half' ? '(max-width: 639px) 100vw, 390px' : '(max-width: 767px) 100vw, 780px') : undefined}
           alt="" loading="lazy" decoding="async" />
       </button>
-      <figcaption className="cs-media-caption">{item.caption}</figcaption>
+      <figcaption className="cs-media-caption">{item.caption || item.title}</figcaption>
     </figure>)}
     {open !== null && <Lightbox media={media} index={open} onIndex={setOpen} onClose={() => setOpen(null)} />}
   </div>

@@ -59,7 +59,8 @@ export const brandingIndex: BrandingIndexProject[] = [
   { id: 'b-belsquared', index: '002', slug: 'belsquared', title: 'BELSQUARED', category: 'BRANDING', descriptor: 'Brand Identity · Packaging · Food', ratio: '16:9', caseStudy: 'live', cover: '/belsquared/cover.webp' },
   { id: 'b-the-kim-couture', index: '003', slug: 'the-kim-couture', title: 'THE KIM COUTURE', category: 'BRANDING', descriptor: 'Brand Identity · Fashion', ratio: '3:4', caseStudy: 'live', cover: '/Kim%20Branding%20files/Kim%20Thubnail.webp' },
   { id: 'b-side-b', index: '004', slug: 'side-b', title: 'SIDE B', category: 'BRANDING', descriptor: 'Brand Identity · Packaging · Art Direction', ratio: 'ultra-wide', caseStudy: 'live', cover: '/side-b/cover.webp' },
-  { id: 'b-nomi', index: '005', slug: 'nomi', title: 'NOMI', category: 'BRANDING', descriptor: 'Brand Identity · Education', ratio: '16:9', caseStudy: 'live', cover: '/nomi/cover.webp' }
+  { id: 'b-nomi', index: '005', slug: 'nomi', title: 'NOMI', category: 'BRANDING', descriptor: 'Brand Identity · Education', ratio: '16:9', caseStudy: 'live', cover: '/nomi/cover.webp' },
+  { id: 'b-logofolio', index: '006', slug: 'logofolio', title: 'LOGOFOLIO', category: 'BRANDING', descriptor: 'Logo Design', ratio: '16:9', caseStudy: 'live', cover: '/logofolio/cover.webp' }
 ]
 
 // Boards not already shown inside the key decisions (src/data/cases/brands.ts).
@@ -161,6 +162,30 @@ function galleryProject(config: {
   }
 }
 
+// Logofolio has no case study text: its page is only these boards, in this order.
+export const logofolioBoards: { file: string; name: string }[] = [
+  { file: 'kim-couture', name: 'The Kim Couture' },
+  { file: 'peor-pantheon', name: 'Peor Pantheon' },
+  { file: 'sit-n-fill', name: 'Sit ‘n’ Fill' },
+  { file: 'nexus-events', name: 'Nexus Events' },
+  { file: 'helios-on-neptune', name: 'Helios On Neptune' },
+  { file: 'dollies-haven', name: 'Dollie’s Haven' },
+  { file: 'imaginate-mark', name: 'Imaginate, logomark' },
+  { file: 'zico-manni', name: 'Zico Manni' },
+  { file: 'true-harmony', name: 'True Harmony' },
+  { file: 'belsquared', name: 'Belsquared' },
+  { file: 'imaginate', name: 'Imaginate, wordmark' },
+  { file: 'leads-gate', name: 'Leads Gate' },
+  { file: 'aspire-now', name: 'Aspire Now' },
+  { file: 'ar', name: 'AR' },
+  { file: 'sura', name: 'Sura' },
+  { file: 'designing-malik', name: 'Designing Malik' },
+  { file: 'chiplenn', name: 'Chiplenn' },
+  { file: 'eric-ahmad', name: 'Eric Ahmad' },
+  { file: 'gems-unbroken', name: 'Gems Unbroken' },
+  { file: 'dome', name: 'Dome' }
+]
+
 export const brandProjects: BrandProject[] = [
   galleryProject({
     slug: 'side-b', number: '001', name: 'SIDE B', descriptor: 'Brand Identity · Packaging · Art Direction', tagline: 'OLD STUFF.\nNEW SOCKS.',
@@ -250,6 +275,7 @@ export const brandProjects: BrandProject[] = [
       { title: 'Identity', copy: 'The logo is a frying pan, so the brand starts there too. One loud typeface, Shrikhand, says everything big.' },
       { title: 'Visual Language', copy: 'Signature is red, Coconut is blue and Cinnamon is yellow. The same three colours fill the walls, posters and stories.' },
       { title: 'Application', copy: 'Three flavour packs, a supermarket shelf, a vending machine, delivery boxes, merchandise, posters and Instagram.' }
-    ], next: { name: 'SIDE B', slug: 'side-b', note: 'Brand Identity · Packaging · Art Direction' } })
+    ], next: { name: 'SIDE B', slug: 'side-b', note: 'Brand Identity · Packaging · Art Direction' } }),
+  galleryProject({ slug: 'logofolio', number: '007', name: 'LOGOFOLIO', descriptor: 'Logo Design', tagline: 'LOGOS AND MARKS,\nONE BOARD EACH.', intro: 'A collection of logos and marks, each on its own gradient board.', year: '', world: 'logofolio', story: [], gallery: [], next: { name: 'FINLANCER', slug: 'finlancer', note: 'Brand Identity · Fintech' } })
 ]
 

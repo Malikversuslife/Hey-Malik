@@ -16,5 +16,6 @@ export const brandLogos: Record<string, string> = {
   'the-kim-couture': '/logos/kim-couture.webp',
   'side-b': '/logos/side-b.webp',
   nomi: '/logos/nomi-brand.webp',
+  logofolio: '/logos/logofolio.webp',
   'pycon-nigeria-2024': '/partner-logos/pycon-nigeria.png'
 }
